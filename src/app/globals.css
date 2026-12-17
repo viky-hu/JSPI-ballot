@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --color-navy: #102448;
+  --color-navy-deep: #0b1933;
+  --color-surface: #f5f7fb;
+  --color-paper: #ffffff;
+  --color-csy-blue: #3152f4;
+  --color-cobalt: #2764b5;
+  --color-ice-blue: #dce6ff;
+  --color-sky-tint: #e9f0ff;
+  --color-muted: #526380;
+  --font-display:
+    "DingTalk JinBuTi", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  background: var(--color-surface);
+  color: var(--color-navy);
+  font-family: var(--font-display);
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Tactile CSY + Maggie inspired pill button */
+.pill-tactile {
+  border: 1.5px solid var(--color-navy);
+  border-radius: 9999px;
+  box-shadow: -3px 3px 0px var(--color-navy);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.pill-tactile--blue-shadow {
+  border: 1.5px solid var(--color-navy);
+  border-radius: 9999px;
+  box-shadow: -3px 3px 0px var(--color-csy-blue);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill-tactile:hover {
+    transform: translate(1px, -1px);
+    box-shadow: -4px 4px 0px var(--color-navy);
+  }
+
+  .pill-tactile--blue-shadow:hover {
+    transform: translate(1px, -1px);
+    box-shadow: -4px 4px 0px var(--color-csy-blue);
+  }
+}
+
+.pill-tactile:active {
+  transform: translate(-2px, 2px);
+  box-shadow: -1px 1px 0px var(--color-navy);
+}
+
+.pill-tactile--blue-shadow:active {
+  transform: translate(-2px, 2px);
+  box-shadow: -1px 1px 0px var(--color-csy-blue);
+}
+
+/* Pre-GSAP first-paint guards to eliminate FOUC before useGSAP mounts */
+[data-intro-phase="boot"] [data-intro-overlay] {
+  clip-path: inset(0% 0% 0% 0%);
+  visibility: visible;
+  opacity: 1;
+}
+
+[data-intro-phase="boot"] [data-intro-letter],
+[data-intro-phase="boot"] [data-mobile-top-letter],
+[data-intro-phase="boot"] [data-intro-mobile-mascot] {
+  transform: translateY(130%);
+}
+
+[data-intro-phase="boot"] [data-hero-stagger],
+[data-intro-phase="boot"] [data-header-reveal] {
+  opacity: 0;
+}
+
+[data-intro-phase="boot"] [data-peeking-mascot] {
+  opacity: 0;
+}
+
+/* Accessible static fallback when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+  [data-intro-overlay] {
+    display: none !important;
+  }
+
+  [data-hero-stagger],
+  [data-header-reveal],
+  [data-peeking-mascot] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
