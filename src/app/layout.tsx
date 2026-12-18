@@ -3,6 +3,7 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { BRAND_NAME, SCHOOL_NAME } from "@/config/site";
+import { OverlayScrollbar } from "@/components/shell/OverlayScrollbar";
 
 export const metadata: Metadata = {
   title: `${BRAND_NAME} · ${SCHOOL_NAME}通用投票平台`,
@@ -19,7 +20,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body>
+        {children}
+        <OverlayScrollbar />
+      </body>
     </html>
   );
 }

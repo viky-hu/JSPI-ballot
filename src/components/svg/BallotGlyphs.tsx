@@ -239,7 +239,53 @@ export function MascotBadgeSvg({ className }: { className?: string }) {
 }
 
 /**
- * Semicircular peeking mascot tab SVG (desktop bottom-left edge / mobile top-center edge).
+ * Rounded-rectangle mascot plaque (replaces circular logo shells; keeps the
+ * mascot's two legs fully intact inside the frame).
+ */
+export function MascotPlaqueSvg({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 72 72"
+      preserveAspectRatio="xMidYMid meet"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Hard CSY-blue offset shadow */}
+      <rect x="0" y="6.5" width="62" height="62" rx="18" fill="#3152F4" />
+      {/* White rounded-rect plaque */}
+      <rect
+        x="6"
+        y="0"
+        width="62"
+        height="62"
+        rx="18"
+        fill="#FFFFFF"
+        stroke="#102448"
+        strokeWidth="2.4"
+      />
+      {/* Mascot A fully contained with clear bottom margin */}
+      <g transform="translate(21.8 12.3) scale(0.38)">
+        <path
+          fill="#102448"
+          d="M 4 38 A 36 36 0 0 1 76 38 L 76 96 L 45 96 L 45 66 A 5 5 0 0 0 35 66 L 35 96 L 4 96 Z"
+        />
+        <g data-track-eyes="">
+          <circle cx="28" cy="34" r="4.8" fill="#FFFFFF" />
+          <circle cx="52" cy="34" r="4.8" fill="#FFFFFF" />
+        </g>
+        <path
+          fill="#FFFFFF"
+          d="M 34 45 L 46 45 A 6 6 0 0 1 34 45 Z"
+        />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Semicircular peeking mascot tab SVG (bottom-left edge on both desktop and mobile).
  */
 export function PeekingMascotSvg({
   className,

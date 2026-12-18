@@ -1,10 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
-import { SHELL_NOTICES } from "@/config/site";
+import { EYEBROW_TEXT, SHELL_NOTICES } from "@/config/site";
+import { requestVotingJson } from "@/lib/voting-client";
+import type { PublicState } from "@/lib/voting-types";
 import { BallotIntroOverlay } from "@/components/intro/BallotIntroOverlay";
 import {
   INTRO_BREAKPOINT_PX,
@@ -14,10 +17,12 @@ import {
 } from "@/components/intro/intro-config";
 import { HeaderNav } from "./HeaderNav";
 import { HeroShell } from "./HeroShell";
+import { GuideModal, QuickCodeModal } from "./LandingModals";
 
 gsap.registerPlugin(CustomEase, useGSAP);
 
 export function VotingLandingExperience() {
+  const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef<IntroPhase>("boot");
   const noticeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -25,11 +30,29 @@ export function VotingLandingExperience() {
   const [introActive, setIntroActive] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [noticeText, setNoticeText] = useState<string | null>(null);
+  const [publicState, setPublicState] = useState<PublicState | null>(null);
+  const [backendOffline, setBackendOffline] = useState(false);
+  const [codeModalOpen, setCodeModalOpen] = useState(false);
+  const [guideModalOpen, setGuideModalOpen] = useState(false);
 
-  const showNotice = useCallback((id: string) => {
-    const message =
-      SHELL_NOTICES[id] ??
-      "当前为「苏警众选」初始主页面外壳，相关业务模块将在后续阶段接入。";
+  const loadPublicStatus = useCallback(async () => {
+    try {
+      const data = await requestVotingJson<PublicState>("/api/public");
+      setPublicState(data);
+      setBackendOffline(false);
+    } catch {
+      setBackendOffline(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void loadPublicStatus();
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [loadPublicStatus]);
+
+  const showNotice = useCallback((message: string) => {
     setNoticeText(message);
     if (noticeTimerRef.current) {
       clearTimeout(noticeTimerRef.current);
@@ -38,6 +61,38 @@ export function VotingLandingExperience() {
       setNoticeText(null);
     }, 3400);
   }, []);
+
+  const handleSelectAction = useCallback(
+    (id: string) => {
+      setMenuOpen(false);
+      if (id === "vote" || id === "hall") {
+        router.push("/vote");
+        return;
+      }
+      if (id === "screen") {
+        router.push("/screen");
+        return;
+      }
+      if (id === "admin" || id === "create") {
+        router.push("/admin");
+        return;
+      }
+      if (id === "code") {
+        setCodeModalOpen(true);
+        void loadPublicStatus();
+        return;
+      }
+      if (id === "guide") {
+        setGuideModalOpen(true);
+        return;
+      }
+      showNotice(
+        SHELL_NOTICES[id] ??
+          "当前为「苏警众选」通用投票平台主页面，请选择上方功能入口。",
+      );
+    },
+    [loadPublicStatus, router, showNotice],
+  );
 
   useEffect(() => {
     return () => {
@@ -459,8 +514,8 @@ export function VotingLandingExperience() {
           } else if (!isDesktop && mobilePeek) {
             master.fromTo(
               mobilePeek,
-              { y: -36, autoAlpha: 0 },
-              { y: 0, autoAlpha: 1, duration: 0.48, ease: letterPopEase },
+              { x: -48, autoAlpha: 0 },
+              { x: 0, autoAlpha: 1, duration: 0.48, ease: letterPopEase },
               "<+0.12",
             );
           }
@@ -505,32 +560,64 @@ export function VotingLandingExperience() {
     { scope: rootRef, dependencies: [playCount] },
   );
 
+  const eyebrowText = publicState
+    ? `${publicState.title} · ${
+        publicState.status === "open"
+          ? "投票进行中"
+          : publicState.status === "closed"
+            ? "投票已结束"
+            : "等待开始"
+      }`
+    : EYEBROW_TEXT;
+
+  const eyebrowStatusTone = publicState ? publicState.status : "default";
+
   return (
     <div
       ref={rootRef}
       data-intro-phase="boot"
-      className="relative h-[100dvh] w-full overflow-hidden bg-[#F5F7FB] text-[#102448]"
+      className="relative h-[100dvh] max-h-[100dvh] w-full overflow-hidden bg-[#F5F7FB] text-[#102448]"
     >
       <BallotIntroOverlay />
 
-      <div className="relative z-10 flex h-[100dvh] flex-col overflow-hidden">
+      <div className="relative z-10 flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden">
         <HeaderNav
           menuOpen={menuOpen}
           onToggleMenu={() => setMenuOpen((prev) => !prev)}
           onCloseMenu={() => setMenuOpen(false)}
-          onSelectAction={showNotice}
+          onSelectAction={handleSelectAction}
           onReplayIntro={handleReplayIntro}
           introActive={introActive}
         />
 
         <HeroShell
-          onSelectAction={showNotice}
+          onSelectAction={handleSelectAction}
           onReplayIntro={handleReplayIntro}
           introActive={introActive}
+          eyebrowText={eyebrowText}
+          eyebrowStatusTone={eyebrowStatusTone}
           noticeText={noticeText}
           onDismissNotice={() => setNoticeText(null)}
         />
       </div>
+
+      <QuickCodeModal
+        open={codeModalOpen}
+        publicState={publicState}
+        backendOffline={backendOffline}
+        onRefreshStatus={loadPublicStatus}
+        onClose={() => setCodeModalOpen(false)}
+      />
+
+      <GuideModal
+        open={guideModalOpen}
+        publicState={publicState}
+        onClose={() => setGuideModalOpen(false)}
+        onGoVote={() => {
+          setGuideModalOpen(false);
+          router.push("/vote");
+        }}
+      />
     </div>
   );
 }

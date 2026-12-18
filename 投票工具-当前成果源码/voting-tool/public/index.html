@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="学生会主席团成员选举线上选票">
+    <title>线上选票 · 学生会主席团成员选举</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/base.css">
+    <link rel="stylesheet" href="/assets/voter.css">
+    <link rel="stylesheet" href="/assets/theme-red.css">
+    <link rel="stylesheet" href="/assets/theme-formal.css">
+    <link rel="stylesheet" href="/assets/theme-congress.css">
+  </head>
+  <body class="voter-body">
+    <div class="voter-backdrop" aria-hidden="true">
+      <span class="backdrop-orb orb-one"></span>
+      <span class="backdrop-orb orb-two"></span>
+      <span class="backdrop-grid"></span>
+    </div>
+
+    <header class="voter-topbar">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="topbar-copy">
+        <p>江苏警官学院第八次学生代表大会</p>
+        <span>学生会主席团及常任代表选举</span>
+      </div>
+    </header>
+
+    <main class="voter-main">
+      <section id="loadingView" class="voter-card compact-card" aria-live="polite">
+        <div class="loader-ring" aria-hidden="true"></div>
+        <p class="muted">正在连接投票服务…</p>
+      </section>
+
+      <section id="closedView" class="voter-card compact-card" hidden>
+        <div class="status-symbol status-symbol-muted" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M16 24h16"/></svg>
+        </div>
+        <h1 id="closedTitle">投票尚未开始</h1>
+        <p id="closedMessage" class="lead">请等待工作人员宣布投票开始。</p>
+        <button id="closedRefresh" class="button button-secondary" type="button">刷新状态</button>
+      </section>
+
+      <section id="codeGate" class="voter-card gate-card" hidden>
+        <div class="gate-heading">
+          <h1>请输入投票码</h1>
+          <p class="lead">投票码由工作人员发放，限用一次。</p>
+        </div>
+
+        <form id="codeForm" class="code-form" novalidate>
+          <label for="codeInput">一次性投票码</label>
+          <div class="code-input-wrap">
+            <input
+              id="codeInput"
+              name="code"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="16"
+              enterkeyhint="go"
+              lang="en"
+              placeholder="XXXXX-XXXXX"
+              aria-describedby="codeHelp codeError"
+            >
+            <span class="input-corner" aria-hidden="true"></span>
+          </div>
+          <p id="codeHelp" class="field-help">不区分大小写，可省略短横线</p>
+          <p id="codeError" class="form-error" role="alert" hidden></p>
+          <button id="verifyCodeButton" class="button button-primary button-wide" type="submit">
+            <span>进入说明</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5l5 5-5 5"/></svg>
+          </button>
+        </form>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.8 8.3-7 10-4.2-1.7-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-4"/></svg>
+          选票匿名记录，不保存身份信息
+        </p>
+      </section>
+
+      <section id="instructionsView" class="ballot-instructions-shell" hidden>
+        <div class="instructions-heading">
+          <h1>投票说明</h1>
+          <p>请阅读以下说明后开始填写选票</p>
+        </div>
+
+        <div class="contest-instructions">
+          <h2 class="contest-instructions-name">一、学生会主席团成员选举</h2>
+          <aside class="rules-card" aria-labelledby="rulesTitle">
+            <div class="rules-title-row">
+              <span class="rules-icon" aria-hidden="true">i</span>
+              <h2 id="rulesTitle">选票规则</h2>
+              <span id="maxApprovalsLabel" class="rules-badge">最多同意 5 名</span>
+            </div>
+            <ul id="rulesList" class="rules-list"></ul>
+          </aside>
+        </div>
+
+        <div class="contest-instructions">
+          <h2 class="contest-instructions-name">二、学代会常任代表选举</h2>
+          <aside class="rules-card" aria-labelledby="secondRulesTitle">
+            <div class="rules-title-row">
+              <span class="rules-icon" aria-hidden="true">i</span>
+              <h2 id="secondRulesTitle">选票规则</h2>
+              <span id="secondMaxApprovalsLabel" class="rules-badge">最多同意 10 名</span>
+            </div>
+            <ul id="secondRulesList" class="rules-list"></ul>
+          </aside>
+        </div>
+
+        <button id="startBallotButton" class="button button-primary button-wide instructions-start-button" type="button">
+          开始投票
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5l5 5-5 5"/></svg>
+        </button>
+      </section>
+
+      <section id="ballotView" class="ballot-shell" hidden>
+        <button id="backToInstructionsButton" class="ballot-back-button" type="button">查看投票说明</button>
+
+        <form id="ballotForm" novalidate>
+          <section class="ballot-contest" aria-labelledby="ballotTitle">
+            <div class="ballot-heading">
+              <div>
+                <h1 id="ballotTitle">学生会主席团成员选票</h1>
+              </div>
+            </div>
+
+            <div class="section-heading">
+              <div>
+                <h2>候选人</h2>
+              </div>
+              <div class="fill-counter" aria-live="polite">
+                已填 <strong id="filledCount">0</strong><span>/</span><span id="totalCandidateCount">7</span>
+              </div>
+            </div>
+
+            <div id="candidateList" class="candidate-list"></div>
+            <p id="candidateError" class="form-error block-error" role="alert" hidden></p>
+
+            <section class="writein-card" aria-labelledby="writeinTitle">
+              <div class="writein-head">
+                <div>
+                  <h2 id="writeinTitle">另选他人</h2>
+                </div>
+                <button id="addWriteinButton" class="button button-quiet" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  添加
+                </button>
+              </div>
+              <p class="writein-help">每填写一人计为一人，合计不超过 5 人。</p>
+              <div id="writeinList" class="writein-list"></div>
+              <p id="writeinError" class="form-error block-error" role="alert" hidden></p>
+            </section>
+          </section>
+
+          <section class="ballot-contest second-contest" aria-labelledby="secondBallotTitle">
+            <div class="ballot-heading">
+              <div>
+                <h1 id="secondBallotTitle">学代会常任代表选票</h1>
+              </div>
+            </div>
+            <p class="second-ballot-tip">应选10名，每个选举单位最多同意1名，可另选他人。</p>
+
+            <div class="section-heading">
+              <div>
+                <h2>候选人</h2>
+              </div>
+              <div class="fill-counter" aria-live="polite">
+                已填 <strong id="secondFilledCount">0</strong><span>/</span><span id="secondTotalCandidateCount">20</span>
+              </div>
+            </div>
+
+            <div id="secondCandidateList" class="candidate-list second-candidate-list"></div>
+            <p id="secondCandidateError" class="form-error block-error" role="alert" hidden></p>
+
+            <section class="writein-card" aria-labelledby="secondWriteinTitle">
+              <div class="writein-head">
+                <div>
+                  <h2 id="secondWriteinTitle">另选他人</h2>
+                </div>
+                <button id="secondAddWriteinButton" class="button button-quiet" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  添加
+                </button>
+              </div>
+              <p class="writein-help">每填写一人计为一人，与同意人数合计不超过 10 人。</p>
+              <div id="secondWriteinList" class="writein-list"></div>
+              <p id="secondWriteinError" class="form-error block-error" role="alert" hidden></p>
+            </section>
+          </section>
+
+          <div class="ballot-submit-panel">
+            <div class="selection-summary dual-summary">
+              <div class="summary-contest">
+                <span class="summary-contest-name">主席团</span>
+                <div class="summary-count">
+                  <span>已同意</span>
+                  <strong><b id="agreeCount">0</b><small>/<span id="maxApprovalsNumber">5</span></small></strong>
+                </div>
+                <div class="quota-dots" id="quotaDots" aria-hidden="true"></div>
+              </div>
+              <div class="summary-contest">
+                <span class="summary-contest-name">常任代表</span>
+                <div class="summary-count">
+                  <span>已同意</span>
+                  <strong><b id="secondAgreeCount">0</b><small>/<span id="secondMaxApprovalsNumber">10</span></small></strong>
+                </div>
+                <div class="quota-dots" id="secondQuotaDots" aria-hidden="true"></div>
+              </div>
+            </div>
+            <button id="reviewButton" class="button button-primary submit-button" type="submit">
+              提交选票
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5l5 5-5 5"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="successView" class="voter-card success-card" hidden>
+        <div class="success-check" aria-hidden="true">
+          <svg viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="34" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M21 37l10 10 21-24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1>投票已完成</h1>
+        <p class="lead">您的选票已匿名记录。</p>
+        <p class="success-foot">请关闭页面。</p>
+      </section>
+    </main>
+
+    <footer class="voter-footer">
+      <span>无记名投票 · 匿名计票</span>
+    </footer>
+
+    <dialog id="confirmDialog" class="confirm-dialog">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9v4.5m0 2.7v.2"/></svg>
+        </div>
+        <h2>确认提交选票？</h2>
+        <p>提交后不可修改，投票码立即失效。</p>
+        <div id="confirmSummary" class="confirm-summary"></div>
+        <div class="dialog-actions">
+          <button class="button button-secondary" value="cancel" type="submit">返回检查</button>
+          <button id="confirmSubmitButton" class="button button-primary" value="default" type="button">确认提交</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/assets/voter.js" defer></script>
+  </body>
+</html>

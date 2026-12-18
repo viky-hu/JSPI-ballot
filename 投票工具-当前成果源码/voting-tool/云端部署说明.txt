@@ -1,0 +1,63 @@
+云服务器部署说明（Ubuntu 24.04）
+================================
+
+一、购买服务器
+
+推荐配置：2 核 2G、40GB 以上云盘、3～5 Mbps、Ubuntu 24.04 LTS、带公网 IPv4。
+购买时记下服务器的“公网 IP”。
+
+二、云控制台安全组
+
+在云服务器控制台的防火墙/安全组中添加入站规则：
+
+- 协议：TCP
+- 端口：3000
+- 来源：0.0.0.0/0（所有代表都需要访问）
+
+SSH 的 22 端口保持开启，最好只允许自己的 IP 访问。
+
+三、上传部署包
+
+把“投票工具-云服务器部署包.zip”上传到服务器（云控制台网页 SSH 通常有“上传文件”按钮）。
+登录服务器后执行：
+
+  sudo apt-get update
+  sudo apt-get install -y unzip
+  unzip 投票工具-云服务器部署包.zip
+  cd voting-tool
+  sudo bash deploy/install-ubuntu.sh http://你的公网IP:3000
+
+例如公网 IP 是 123.56.78.90，则最后一条为：
+
+  sudo bash deploy/install-ubuntu.sh http://123.56.78.90:3000
+
+四、打开系统
+
+部署成功后访问：
+
+  代表入口：http://你的公网IP:3000/
+  大屏页面：http://你的公网IP:3000/screen
+  管理后台：http://你的公网IP:3000/admin
+
+查看首次生成的后台密码：
+
+  sudo cat /opt/voting-tool/data/admin-password.txt
+
+以后需要重置测试数据时，直接在管理后台点击“重置本场”，输入 RESET 确认即可。
+
+五、常用维护命令
+
+查看运行状态：
+  sudo systemctl status voting-tool
+
+重启服务：
+  sudo systemctl restart voting-tool
+
+查看实时日志：
+  sudo journalctl -u voting-tool -f
+
+选票和备份保存在：
+  /opt/voting-tool/data
+
+更新程序时，上传新的部署包并重新运行 install-ubuntu.sh；
+安装脚本不会覆盖服务器上的 data 目录，正式选票不会丢失。

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <title>管理后台 · 学生会主席团成员选举</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/base.css">
+    <link rel="stylesheet" href="/assets/admin.css">
+    <link rel="stylesheet" href="/assets/theme-red.css">
+    <link rel="stylesheet" href="/assets/theme-formal.css">
+    <link rel="stylesheet" href="/assets/theme-congress.css">
+  </head>
+  <body class="admin-body">
+    <section id="loginView" class="login-view">
+      <div class="login-decoration" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="login-card">
+        <div class="login-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M21 32l8 8 15-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1>选举管理后台</h1>
+        <p class="login-lead">江苏警官学院第八次学生代表大会<br>学生会主席团成员选举</p>
+        <form id="loginForm" class="login-form" novalidate>
+          <label for="adminPassword">管理员密码</label>
+          <div class="password-wrap">
+            <input
+              id="adminPassword"
+              type="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="请输入管理员密码"
+              required
+            >
+            <button id="togglePassword" type="button" aria-label="显示或隐藏密码">显示</button>
+          </div>
+          <p class="admin-password-help">初始密码保存在投票程序的 <code>data/admin-password.txt</code></p>
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+          <button id="loginButton" class="button button-primary button-wide" type="submit">进入管理后台</button>
+        </form>
+        <a class="back-to-home" href="/">返回投票入口</a>
+      </div>
+      <p class="login-foot">仅限选举工作人员使用</p>
+    </section>
+
+    <div id="adminApp" class="admin-app" hidden>
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <div class="admin-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <strong>选举管理后台</strong>
+            <span>2026年</span>
+          </div>
+        </div>
+
+        <nav class="admin-nav" aria-label="管理菜单">
+          <a href="#overview" class="active">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            总览与计票
+          </a>
+          <a href="/screen" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            打开大屏页面
+          </a>
+          <a href="/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 17h4"/></svg>
+            打开投票手机页
+          </a>
+        </nav>
+
+        <div class="sidebar-status">
+          <span class="sidebar-status-label">当前状态</span>
+          <div class="sidebar-status-value">
+            <i id="sideStatusDot"></i>
+            <strong id="sideStatusText">准备中</strong>
+          </div>
+          <p id="sideStatusHint">生成票码后可开始投票</p>
+        </div>
+
+        <div class="sidebar-bottom">
+          <p><span></span> 实时连接</p>
+          <button id="logoutButton" class="logout-button" type="button">退出管理后台</button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <div>
+            <h1 id="adminMeeting">江苏警官学院第八次学生代表大会</h1>
+            <span id="adminSubtitle">学生会主席团成员选举</span>
+          </div>
+          <div class="header-actions">
+            <span id="connectionBadge" class="connection-badge"><i></i>实时同步</span>
+            <button id="refreshButton" class="button button-secondary button-small" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg>
+              刷新
+            </button>
+          </div>
+        </header>
+
+        <div id="adminErrorBanner" class="admin-error-banner" role="alert" hidden></div>
+
+        <section class="metric-grid" aria-label="投票数据总览">
+          <article class="metric-card metric-primary">
+            <div class="metric-top"><span>已投票代表</span><i class="metric-icon">票</i></div>
+            <p class="metric-value"><strong id="metricSubmitted">0</strong><small>/ <span id="metricExpected">160</span> 人</small></p>
+            <p class="metric-note" id="metricSubmittedNote">尚未开始投票</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>投票率</span><i class="metric-icon metric-icon-gold">%</i></div>
+            <p class="metric-value metric-dark"><strong id="metricTurnout">0.0</strong><small>%</small></p>
+            <div class="metric-bar"><i id="metricTurnoutFill"></i></div>
+            <p class="metric-note">按生成票码总数计算</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>有效票</span><i class="metric-icon metric-icon-green">✓</i></div>
+            <p class="metric-value metric-dark"><strong id="metricValid">0</strong><small>张</small></p>
+            <p class="metric-note">无效票 <strong id="metricInvalid">0</strong> 张</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>一次性投票码</span><i class="metric-icon metric-icon-gray">码</i></div>
+            <p class="metric-value metric-dark"><strong id="metricCodes">0</strong><small>个已生成</small></p>
+            <p class="metric-note"><span id="metricCodesUsed">0</span> 个已使用 · <span id="metricCodesUnused">0</span> 个未使用</p>
+          </article>
+        </section>
+
+        <section id="overview" class="admin-content-grid">
+          <article class="admin-panel action-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>投票控制</h2>
+              </div>
+              <span class="state-chip" id="stateChip">准备中</span>
+            </div>
+
+            <div id="draftPanel" class="control-section" hidden>
+              <div class="control-intro">
+                <span class="control-number">01</span>
+                <div>
+                  <h3>生成一次性投票码</h3>
+                  <p>原始票码仅显示一次，请生成后立即下载并打印。</p>
+                </div>
+              </div>
+              <div class="generate-row">
+                <label for="codeCountInput">票码数量</label>
+                <div class="count-input"><input id="codeCountInput" type="number" min="1" max="1000" value="160" inputmode="numeric"><span>个</span></div>
+                <button id="generateCodesButton" class="button button-primary" type="button">生成投票码</button>
+              </div>
+              <p id="existingCodesHint" class="inline-hint" hidden></p>
+              <div id="savedCodesTools" class="saved-codes-tools" hidden>
+                <span><i>✓</i> 本次生成的票码已保存在当前页面</span>
+                <div>
+                  <button id="downloadCodesButton" class="button button-secondary button-small" type="button">下载 CSV</button>
+                  <button id="printCodesButton" class="button button-secondary button-small" type="button">打印票码</button>
+                </div>
+              </div>
+              <div class="control-divider"></div>
+              <div class="control-intro">
+                <span class="control-number">02</span>
+                <div>
+                  <h3>开始投票</h3>
+                  <p>开始后大屏切换为投票页面，正式使用前请先完成测试。</p>
+                </div>
+              </div>
+              <button id="startVotingButton" class="button button-primary button-wide control-main-button" type="button" disabled>
+                开始投票
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7V5z"/></svg>
+              </button>
+            </div>
+
+            <div id="openPanel" class="control-section open-control" hidden>
+              <div class="live-banner">
+                <span class="live-badge"><i></i> 投票进行中</span>
+                <strong id="openElapsed">投票进行中</strong>
+                <p>后台票数实时更新，大屏仅显示投票进度。</p>
+              </div>
+              <a class="button button-secondary button-wide" href="/screen" target="_blank" rel="noopener">
+                查看大屏展示页
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H5a1 1 0 00-1 1v13a1 1 0 001 1h13a1 1 0 001-1v-5"/></svg>
+              </a>
+              <button id="closeVotingButton" class="button button-danger button-wide control-main-button" type="button">结束投票并封存结果</button>
+              <p class="danger-note">结束后不可重新开放。</p>
+            </div>
+
+            <div id="closedPanel" class="control-section" hidden>
+              <div class="sealed-banner">
+                <div class="sealed-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><rect x="11" y="21" width="26" height="20" rx="4"/><path d="M17 21v-5a7 7 0 0114 0v5m-7 7v3"/></svg>
+                </div>
+                <div>
+                  <h3>投票已结束，结果已封存</h3>
+                  <p id="closedAtText"></p>
+                </div>
+              </div>
+              <div class="export-buttons">
+                <button id="exportSummaryButton" class="button button-primary" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M5 20h14"/></svg>
+                  下载计票汇总
+                </button>
+                <button id="exportBallotsButton" class="button button-secondary" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M5 20h14"/></svg>
+                  下载匿名选票明细
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="admin-panel candidate-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>主席团候选人实时计票</h2>
+              </div>
+              <span class="live-label"><i></i><span id="tallyUpdateText">等待数据</span></span>
+            </div>
+            <div class="result-table-wrap">
+              <table class="result-table">
+                <thead>
+                  <tr>
+                    <th>候选人</th>
+                    <th>同意</th>
+                    <th>不同意</th>
+                    <th>弃权</th>
+                    <th>同意率</th>
+                  </tr>
+                </thead>
+                <tbody id="candidateTallyBody"></tbody>
+              </table>
+            </div>
+            <p class="tally-footnote">同意率 = 同意票 ÷ 有效票数；系统不自动判定当选。</p>
+          </article>
+        </section>
+
+        <section class="admin-panel writein-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>主席团另选他人统计</h2>
+            </div>
+            <span class="small-count" id="writeinCountLabel">0 位</span>
+          </div>
+          <div id="adminWriteinList" class="admin-writein-list"></div>
+          <p class="tally-footnote">同名自动合并，近似错别字由选举委员会人工认定。</p>
+        </section>
+
+        <section class="admin-panel candidate-panel second-tally-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>常任代表候选人实时计票</h2>
+            </div>
+            <span class="small-count">应选 10 名 · 每组最多 1 名</span>
+          </div>
+          <div class="result-table-wrap">
+            <table class="result-table second-result-table">
+              <thead>
+                <tr>
+                  <th>选举单位</th>
+                  <th>候选人</th>
+                  <th>同意</th>
+                  <th>不同意</th>
+                  <th>弃权</th>
+                  <th>同意率</th>
+                </tr>
+              </thead>
+              <tbody id="secondCandidateTallyBody"></tbody>
+            </table>
+          </div>
+          <p class="tally-footnote">每个选举单位最多同意 1 名；含另选人在内合计不超过 10 名。</p>
+        </section>
+
+        <section class="admin-panel writein-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>常任代表另选他人统计</h2>
+            </div>
+            <span class="small-count" id="secondWriteinCountLabel">0 位</span>
+          </div>
+          <div id="secondAdminWriteinList" class="admin-writein-list"></div>
+          <p class="tally-footnote">同名自动合并，近似错别字由选举委员会人工认定。</p>
+        </section>
+
+        <section class="admin-panel reset-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>重新使用本场</h2>
+            </div>
+            <span class="small-count" id="roundLabel">第 1 轮</span>
+          </div>
+          <div class="reset-content">
+            <div>
+              <strong>保留候选人和投票规则，只清空票码与选票</strong>
+              <p>清空票码与选票，恢复到“准备中”。重置前自动备份当前数据。</p>
+            </div>
+            <button id="resetElectionButton" class="button button-reset" type="button">重置本场</button>
+          </div>
+          <p id="resetUnavailableHint" class="reset-unavailable" hidden>当前已经是全新的准备状态，可以直接生成票码开始测试。</p>
+        </section>
+
+        <footer class="admin-footer">
+          <span>匿名选票与票码摘要分开保存，不记录投票人身份</span>
+          <span id="lastUpdateText"></span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="codesDialog" class="codes-dialog">
+      <div class="codes-dialog-card">
+        <div class="codes-dialog-head">
+          <div>
+            <h2>一次性投票码</h2>
+          </div>
+          <button id="closeCodesDialogIcon" class="icon-close" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="code-warning">
+          <strong>请立即下载或打印</strong>
+          <p>原始票码只显示一次；遗失只能重新生成，旧票码全部作废。</p>
+        </div>
+        <div id="codesGrid" class="codes-grid"></div>
+        <div class="codes-dialog-actions">
+          <button id="dialogDownloadCodes" class="button button-secondary" type="button">下载 CSV</button>
+          <button id="dialogPrintCodes" class="button button-secondary" type="button">打印票码</button>
+          <button id="closeCodesDialog" class="button button-primary" type="button">我已保存，关闭</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="confirmActionDialog" class="confirm-admin-dialog">
+      <form method="dialog" class="confirm-admin-card">
+        <div id="confirmAdminIcon" class="confirm-admin-icon" aria-hidden="true">!</div>
+        <h2 id="confirmAdminTitle">请确认</h2>
+        <p id="confirmAdminMessage"></p>
+        <div class="dialog-actions">
+          <button id="confirmAdminCancel" class="button button-secondary" value="cancel" type="submit">取消</button>
+          <button id="confirmAdminProceed" class="button button-primary" type="button">确认</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="resetDialog" class="confirm-admin-dialog reset-dialog">
+      <form id="resetForm" method="dialog" class="confirm-admin-card reset-card">
+        <div class="confirm-admin-icon" aria-hidden="true">↺</div>
+        <h2>重置本场并重新测试？</h2>
+        <p>将清空所有选票和票码，回到“准备中”；候选人及规则保留。</p>
+        <div id="resetSummary" class="reset-summary"></div>
+        <div class="reset-archive-note">
+          <strong>自动备份</strong>
+          <span>当前数据保存到 <code>data/archives/</code>，仅作备份，不会自动恢复。</span>
+        </div>
+        <label class="reset-confirm-label" for="resetConfirmInput">请输入 <strong>RESET</strong> 确认重置</label>
+        <input id="resetConfirmInput" class="reset-confirm-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RESET">
+        <p id="resetDialogError" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button id="resetCancelButton" class="button button-secondary" value="cancel" type="submit">取消</button>
+          <button id="resetConfirmButton" class="button button-danger" type="button" disabled>确认重置</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="adminToast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="/assets/admin.js" defer></script>
+  </body>
+</html>

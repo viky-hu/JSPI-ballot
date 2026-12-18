@@ -8,7 +8,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "backend": "node 投票工具-当前成果源码/voting-tool/server.js",
+    "dev:all": "node scripts/start-system.mjs --dev",
+    "start:all": "node scripts/start-system.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

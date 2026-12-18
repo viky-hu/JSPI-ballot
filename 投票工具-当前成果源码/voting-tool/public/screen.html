@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#08172b">
+    <title>大屏展示 · 学生会主席团成员选举</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/base.css">
+    <link rel="stylesheet" href="/assets/screen.css">
+    <link rel="stylesheet" href="/assets/theme-red.css">
+    <link rel="stylesheet" href="/assets/theme-formal.css">
+    <link rel="stylesheet" href="/assets/theme-congress.css">
+    <link rel="stylesheet" href="/assets/waiting.css">
+  </head>
+  <body class="screen-body" data-status="draft">
+    <div class="screen-atmosphere" aria-hidden="true">
+      <span class="screen-glow glow-left"></span>
+      <span class="screen-glow glow-right"></span>
+      <span class="screen-lines"></span>
+    </div>
+
+    <header class="screen-header">
+      <div class="screen-brand">
+        <div class="screen-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 3"/>
+            <path d="M21 32l8 8 15-17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <p id="screenMeeting">江苏警官学院第八次学生代表大会</p>
+          <span id="screenSubtitle">学生会主席团成员选举</span>
+        </div>
+      </div>
+      <div id="statusPill" class="screen-status">
+        <i></i>
+        <span id="statusText">等待开始</span>
+      </div>
+    </header>
+
+    <main class="screen-main">
+      <section id="waitingView" class="waiting-view">
+        <div class="waiting-frame" aria-hidden="true"></div>
+        <div class="waiting-content">
+          <div class="waiting-mark" aria-hidden="true"><span>选票</span></div>
+          <div class="waiting-divider" aria-hidden="true"><i></i><b></b><i></i></div>
+          <p class="waiting-occasion">学生会主席团成员选举</p>
+          <h1 id="waitingTitle">投票即将开始</h1>
+          <p id="waitingMessage">请等待工作人员宣布投票开始</p>
+          <div class="waiting-footer">
+            <span>无记名投票</span>
+            <b></b>
+            <span>一人一票</span>
+            <b></b>
+            <span>即时计票</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="openView" class="open-view" hidden>
+        <div class="qr-panel">
+          <div class="qr-caption">
+            <span>无记名投票 · 一人一票</span>
+            <i></i>
+          </div>
+          <div class="qr-frame">
+            <span class="qr-corner corner-tl"></span>
+            <span class="qr-corner corner-tr"></span>
+            <span class="qr-corner corner-bl"></span>
+            <span class="qr-corner corner-br"></span>
+            <canvas id="qrCanvas" width="960" height="960" aria-label="投票二维码"></canvas>
+          </div>
+          <h2>微信扫码填写选票</h2>
+          <p class="qr-url-label">浏览器访问</p>
+          <p id="voteUrlText" class="vote-url-text"></p>
+          <div class="qr-privacy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.8 8.3-7 10-4.2-1.7-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.5-4"/></svg>
+            匿名投票 · 无需安装
+          </div>
+        </div>
+
+        <div class="vote-instruction">
+          <h1>请使用微信<br><em>扫描二维码投票</em></h1>
+          <p class="instruction-lead">每位代表限投一票，提交后不可修改。</p>
+
+          <div class="screen-steps">
+            <div class="screen-step">
+              <span>1</span>
+              <div><strong>扫码进入</strong><p>输入一次性投票码</p></div>
+            </div>
+            <div class="screen-step">
+              <span>2</span>
+              <div><strong>填写选票</strong><p>选择同意、不同意或弃权</p></div>
+            </div>
+            <div class="screen-step">
+              <span>3</span>
+              <div><strong>确认提交</strong><p>提交后不可修改</p></div>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <div class="progress-head">
+              <div>
+                <span class="progress-kicker">实时投票进度</span>
+                <p><strong id="submittedCount">0</strong><small>/ <span id="totalCount">160</span> 人已投票</small></p>
+              </div>
+              <div class="progress-ring" aria-hidden="true">
+                <svg viewBox="0 0 80 80">
+                  <circle class="ring-track" cx="40" cy="40" r="33"/>
+                  <circle id="progressRingValue" class="ring-value" cx="40" cy="40" r="33"/>
+                </svg>
+                <span id="progressPercent">0%</span>
+              </div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+              <i id="progressFill"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultView" class="result-view" hidden>
+        <div class="result-heading">
+          <div>
+            <h1>投票已结束 <span>最终计票结果</span></h1>
+          </div>
+          <div class="result-tabs" role="tablist" aria-label="选票结果切换">
+            <button class="result-tab active" type="button" role="tab" aria-selected="true" data-result-tab="first">主席团选票</button>
+            <button class="result-tab" type="button" role="tab" aria-selected="false" data-result-tab="second">常任代表选票</button>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="result-stat featured">
+            <span>已投票代表</span>
+            <strong id="resultSubmitted">0<small>人</small></strong>
+          </div>
+          <div class="result-stat">
+            <span>有效票</span>
+            <strong id="resultValid">0<small>张</small></strong>
+          </div>
+          <div class="result-stat">
+            <span>无效票</span>
+            <strong id="resultInvalid">0<small>张</small></strong>
+          </div>
+          <div class="result-stat">
+            <span>投票率</span>
+            <strong id="resultTurnout">0<small>%</small></strong>
+          </div>
+        </div>
+
+        <div id="resultFirst" class="result-grid result-pane">
+          <section class="candidate-results">
+            <div class="result-section-title">
+              <h2>主席团候选人计票结果</h2>
+              <span>按同意票统计</span>
+            </div>
+            <div id="resultCandidateList" class="result-candidate-list"></div>
+          </section>
+          <aside class="writein-results">
+            <div class="result-section-title">
+              <h2>另选他人</h2>
+              <span id="writeinTotal"></span>
+            </div>
+            <div id="resultWriteinList" class="result-writein-list"></div>
+            <div class="result-notice">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path d="M12 11v5m0-8.5v.2"/></svg>
+              <p>系统自动汇总，最终结果以选举委员会审核为准。</p>
+            </div>
+          </aside>
+        </div>
+
+        <div id="resultSecond" class="result-grid result-pane second-result-pane" hidden>
+          <section class="candidate-results">
+            <div class="result-section-title">
+              <h2>常任代表候选人计票结果</h2>
+              <span>按同意票统计</span>
+            </div>
+            <div id="secondResultCandidateList" class="result-candidate-list second-result-candidate-list"></div>
+          </section>
+          <aside class="writein-results">
+            <div class="result-section-title">
+              <h2>另选他人</h2>
+              <span id="secondWriteinTotal"></span>
+            </div>
+            <div id="secondResultWriteinList" class="result-writein-list"></div>
+            <div class="result-notice">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path d="M12 11v5m0-8.5v.2"/></svg>
+              <p>系统自动汇总，最终结果以选举委员会审核为准。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="screen-footer">
+      <span id="footerMeeting">江苏警官学院第八次学生代表大会 · 学生会主席团成员选举</span>
+      <span class="footer-middle">无记名投票</span>
+      <span id="footerTime"></span>
+    </footer>
+
+    <div id="screenError" class="screen-error" hidden>
+      <span class="screen-error-dot"></span>
+      <span id="screenErrorText">连接暂时中断，正在自动重连…</span>
+    </div>
+
+    <script src="/assets/qrcode.min.js" defer></script>
+    <script src="/assets/screen.js" defer></script>
+  </body>
+</html>

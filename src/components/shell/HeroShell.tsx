@@ -12,7 +12,6 @@ import {
 import {
   ArrowRightIcon,
   BallotBoxIcon,
-  DevicesIcon,
   KeyCodeIcon,
   ShieldCheckIcon,
   SparkGridIcon,
@@ -22,6 +21,8 @@ interface HeroShellProps {
   onSelectAction: (id: string) => void;
   onReplayIntro: () => void;
   introActive: boolean;
+  eyebrowText?: string;
+  eyebrowStatusTone?: "open" | "closed" | "draft" | "default";
   noticeText: string | null;
   onDismissNotice: () => void;
 }
@@ -33,7 +34,7 @@ function PillarIcon({ id }: { id: string }) {
     case "universal":
       return <SparkGridIcon className="h-4 w-4 shrink-0 text-[#3152F4]" />;
     default:
-      return <DevicesIcon className="h-4 w-4 shrink-0 text-[#3152F4]" />;
+      return null;
   }
 }
 
@@ -41,15 +42,24 @@ export function HeroShell({
   onSelectAction,
   onReplayIntro,
   introActive,
+  eyebrowText,
+  eyebrowStatusTone = "default",
   noticeText,
   onDismissNotice,
 }: HeroShellProps) {
+  const dotColor =
+    eyebrowStatusTone === "open"
+      ? "#16A34A"
+      : eyebrowStatusTone === "closed"
+        ? "#526380"
+        : "#3152F4";
+
   return (
     <main className="no-scrollbar relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-x-hidden overflow-y-auto px-5 pt-[clamp(48px,7dvh,64px)] pb-[clamp(20px,3.5dvh,36px)] md:px-10 md:py-[clamp(20px,3.5dvh,40px)]">
-      {/* Subtle pure-SVG architectural blueprint dot grid */}
+      {/* Subtle pure-SVG architectural blueprint dot grid + concentric orbit accent */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.35]"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.4]"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -65,7 +75,54 @@ export function HeroShell({
         <rect width="100%" height="100%" fill="url(#sujing-blueprint-dots)" />
       </svg>
 
-      {/* Mobile Peeking Mascot (top-center beneath header hairline) */}
+      {/* Desktop-only ambient floating SVG ballot & blueprint corner motifs */}
+      <div
+        aria-hidden="true"
+        data-hero-stagger=""
+        className="pointer-events-none absolute top-10 right-10 hidden select-none xl:block"
+      >
+        <svg
+          viewBox="0 0 120 120"
+          className="h-24 w-24 text-[#102448]/18"
+          fill="none"
+        >
+          <circle
+            cx="60"
+            cy="60"
+            r="52"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeDasharray="6 6"
+          />
+          <circle cx="60" cy="60" r="34" stroke="currentColor" strokeWidth="1" />
+          <path
+            d="M 60 18 V 30 M 60 90 V 102 M 18 60 H 30 M 90 60 H 102"
+            stroke="#3152F4"
+            strokeOpacity="0.45"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+
+      <div
+        aria-hidden="true"
+        data-hero-stagger=""
+        className="pointer-events-none absolute right-10 bottom-8 hidden select-none xl:block"
+      >
+        <div className="rotate-[4deg] rounded-2xl border-[1.5px] border-[#102448]/25 bg-[#FFFFFF]/85 px-4 py-3 shadow-[-3px_3px_0_rgba(16,36,72,0.16)] backdrop-blur-xs">
+          <div className="flex items-center gap-2 text-[12px] text-[#102448]">
+            <span className="inline-block h-2 w-2 rounded-full bg-[#3152F4]" />
+            <span>无记名双选票通道</span>
+          </div>
+          <div className="mt-1.5 flex items-center gap-1.5">
+            <span className="h-1.5 w-6 rounded-full bg-[#102448]/20" />
+            <span className="h-1.5 w-10 rounded-full bg-[#3152F4]/45" />
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Peeking Mascot (bottom-left edge, same side as desktop) */}
       <button
         type="button"
         data-peeking-mascot=""
@@ -74,9 +131,9 @@ export function HeroShell({
         disabled={introActive}
         title="点击重播入场动画"
         aria-label="点击重播开场动画"
-        className="absolute top-0 left-1/2 z-20 -translate-x-1/2 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3152F4] md:hidden"
+        className="fixed bottom-[max(28px,env(safe-area-inset-bottom))] left-0 z-20 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3152F4] md:hidden"
       >
-        <PeekingMascotSvg orientation="down" className="h-[46px] w-[78px]" />
+        <PeekingMascotSvg orientation="right" className="h-[76px] w-[48px]" />
       </button>
 
       {/* Desktop Peeking Mascot (bottom-left edge) */}
@@ -95,16 +152,30 @@ export function HeroShell({
 
       {/* Hero Content Container */}
       <div className="relative z-10 mx-auto flex w-full max-w-[960px] flex-col items-center text-center">
-        {/* Eyebrow Pill */}
+        {/* Eyebrow Pill with pure-SVG live beacon */}
         <div
           data-hero-stagger=""
-          className="mb-[clamp(14px,2.4dvh,28px)] inline-flex items-center gap-2.5 rounded-full border border-[rgba(16,36,72,0.16)] bg-[#FFFFFF] px-4 py-1.5 text-[14px] text-[#102448] shadow-[0_6px_18px_-12px_rgba(16,36,72,0.35)] md:text-[15px]"
+          className="mb-[clamp(14px,2.4dvh,28px)] inline-flex max-w-full items-center gap-2.5 rounded-full border border-[rgba(16,36,72,0.16)] bg-[#FFFFFF] px-4 py-1.5 text-[13px] text-[#102448] shadow-[0_6px_18px_-12px_rgba(16,36,72,0.35)] sm:text-[14px] md:text-[15px]"
         >
-          <span
+          <svg
+            viewBox="0 0 18 18"
+            className="h-4 w-4 shrink-0"
             aria-hidden="true"
-            className="inline-block h-2.5 w-2.5 rounded-full bg-[#3152F4]"
-          />
-          <span>{EYEBROW_TEXT}</span>
+          >
+            {eyebrowStatusTone === "open" ? (
+              <circle
+                cx="9"
+                cy="9"
+                r="7"
+                fill={dotColor}
+                fillOpacity="0.22"
+                className="animate-ping"
+                style={{ transformOrigin: "9px 9px" }}
+              />
+            ) : null}
+            <circle cx="9" cy="9" r="4.5" fill={dotColor} />
+          </svg>
+          <span className="truncate">{eyebrowText || EYEBROW_TEXT}</span>
         </div>
 
         {/* Display Headline in DingTalk JinBuTi */}

@@ -1,0 +1,950 @@
+/*
+ * 会议表决视觉
+ * 参考公开的人大会议、电子表决与纸质选票视觉语言：
+ * 会议红、暖金细线、宋体标题、对称秩序、克制的表决分色。
+ */
+:root {
+  --red-950: #47070c;
+  --red-900: #5d0a11;
+  --red-800: #760e17;
+  --red-700: #94141e;
+  --red-600: #aa2029;
+  --red-100: #f3e5e2;
+  --red-50: #faf4f1;
+  --gold: #c9a55c;
+  --gold-light: #ead29a;
+  --gold-pale: #f3e5c4;
+  --congress-red: #98131e;
+  --congress-red-deep: #710c15;
+}
+
+/* ----------------------------- 手机电子选票 ----------------------------- */
+
+.voter-body {
+  background: #fff;
+}
+
+.voter-topbar {
+  border-bottom: 1px solid var(--red-700);
+  box-shadow: 0 3px 0 -2px var(--gold);
+}
+
+.brand-mark {
+  background: var(--red-800);
+}
+
+.gate-card {
+  border-top: 3px solid var(--red-800);
+}
+
+.gate-heading h1 {
+  color: var(--red-900);
+}
+
+.button-primary {
+  background: var(--red-800);
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--red-900);
+}
+
+.code-form .button-wide {
+  background: var(--red-800);
+}
+
+.ballot-heading h1 {
+  color: var(--red-800);
+}
+
+.ballot-instructions-shell {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.instructions-heading {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.instructions-heading h1 {
+  margin: 0;
+  color: var(--red-800);
+  font-family: var(--font-official);
+  font-size: clamp(29px, 4.8vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+
+.instructions-heading p {
+  margin: 5px 0 0;
+  color: #716a63;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ballot-instructions-shell .rules-card {
+  margin-bottom: 0;
+  padding: 14px 15px 13px;
+  border: 1px solid #d9c7a1;
+  border-left: 4px solid var(--red-800);
+  background: #fffaf0;
+}
+
+.ballot-instructions-shell .rules-list {
+  gap: 5px;
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+
+.instructions-start-button {
+  min-height: 48px;
+  margin-top: 12px;
+  background: var(--red-800);
+  font-size: 15px;
+}
+
+.instructions-start-button:hover:not(:disabled) {
+  background: var(--red-900);
+}
+
+.ballot-back-button {
+  display: block;
+  margin: -7px auto 14px;
+  padding: 2px 4px;
+  color: var(--red-800);
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rules-card {
+  border-left-color: var(--red-800);
+}
+
+.rules-icon {
+  background: var(--red-800);
+}
+
+.candidate-card.is-selected,
+.candidate-card.is-agree {
+  background: #fff7f6;
+  box-shadow: inset 3px 0 0 var(--red-700);
+}
+
+.candidate-card.is-selected .candidate-state,
+.candidate-card.is-agree .candidate-state {
+  color: var(--red-700);
+}
+
+.choice[data-choice="agree"][aria-checked="true"],
+.choice[data-choice="disagree"][aria-checked="true"],
+.choice[data-choice="abstain"][aria-checked="true"] {
+  background: var(--red-700);
+}
+
+.ballot-submit-panel {
+  border-top: 3px solid var(--gold);
+  background: var(--red-800);
+}
+
+.success-card {
+  border-top-color: var(--red-800);
+}
+
+.success-card h1 {
+  color: var(--red-800);
+}
+
+.success-check {
+  color: var(--red-800);
+}
+
+/* ----------------------------- 大屏会议表决 ----------------------------- */
+
+.screen-body {
+  --screen-side: clamp(34px, 3.6vw, 70px);
+  padding: 0 var(--screen-side) clamp(12px, 1.7vh, 20px);
+  color: #fff9eb;
+  background: var(--congress-red);
+}
+
+.screen-header {
+  margin: 0 calc(var(--screen-side) * -1);
+  padding: clamp(17px, 2.2vh, 25px) var(--screen-side);
+  color: #fff;
+  border-bottom: 1px solid rgba(222, 192, 125, 0.78);
+  background: #7c0e17;
+  box-shadow: inset 0 -5px 0 #7c0e17, inset 0 -6px 0 rgba(222, 192, 125, 0.28);
+}
+
+.screen-emblem {
+  color: var(--gold-light);
+  opacity: 1;
+}
+
+.screen-brand p {
+  color: #fff9eb;
+  font-family: var(--font-official);
+  font-size: clamp(20px, 1.62vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.screen-brand span {
+  color: var(--gold-light);
+  font-size: clamp(10px, 0.72vw, 12px);
+  letter-spacing: 0.1em;
+}
+
+.screen-status,
+[data-status="open"] .screen-status,
+[data-status="closed"] .screen-status {
+  padding: 0 0 0 17px;
+  color: var(--gold-light);
+  border: 0;
+  border-left: 1px solid rgba(222, 192, 125, 0.7);
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(11px, 0.88vw, 15px);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.screen-status i,
+[data-status="open"] .screen-status i,
+[data-status="closed"] .screen-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-light);
+}
+
+.waiting-view::before {
+  width: clamp(92px, 6.8vw, 116px);
+  height: clamp(92px, 6.8vw, 116px);
+  margin-bottom: clamp(24px, 3.7vh, 42px);
+  color: #6e0c14;
+  border: 0;
+  border-radius: 0;
+  background: var(--gold-light);
+  box-shadow: 0 0 0 2px var(--congress-red), 0 0 0 3px rgba(234, 210, 154, 0.75);
+  content: "选票";
+  font-family: var(--font-official);
+  font-size: clamp(29px, 2.35vw, 40px);
+  font-weight: 700;
+}
+
+.waiting-view h1 {
+  color: #fff9eb;
+  font-family: var(--font-official);
+  font-size: clamp(40px, 4.45vw, 76px);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.waiting-view > p:not(.screen-eyebrow) {
+  color: rgba(255, 247, 229, 0.82);
+}
+
+.waiting-footer {
+  color: var(--gold-light);
+}
+
+.waiting-footer b {
+  background: rgba(234, 210, 154, 0.65);
+}
+
+.open-view {
+  gap: clamp(38px, 5.8vw, 114px);
+}
+
+.qr-panel {
+  padding: clamp(19px, 2.25vh, 28px) clamp(21px, 2.1vw, 36px) clamp(17px, 2vh, 24px);
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: #fffdf8;
+  box-shadow:
+    0 0 0 4px var(--congress-red),
+    0 0 0 5px rgba(234, 210, 154, 0.48);
+}
+
+.qr-caption {
+  color: #7d3f3f;
+  font-size: clamp(9px, 0.7vw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.qr-frame {
+  border: 1px solid #d9c9ab;
+  background: #fff;
+}
+
+.qr-panel h2 {
+  color: var(--red-900);
+  font-family: var(--font-official);
+  font-size: clamp(19px, 1.6vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+}
+
+.qr-url-label {
+  color: #7e746c;
+}
+
+.vote-url-text {
+  color: var(--red-800);
+}
+
+.qr-privacy {
+  color: #6c4d27;
+  background: #f8eed9;
+}
+
+.qr-privacy svg {
+  stroke: #8f6c2f;
+}
+
+.vote-instruction h1 {
+  color: #fff9eb;
+  font-family: var(--font-official);
+  font-size: clamp(38px, 3.55vw, 64px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.32;
+}
+
+.vote-instruction h1 em {
+  color: var(--gold-light);
+  font-style: normal;
+}
+
+.instruction-lead {
+  color: rgba(255, 247, 229, 0.84);
+  font-size: clamp(13px, 1vw, 18px);
+  letter-spacing: 0.045em;
+}
+
+.screen-steps {
+  border-top: 1px solid rgba(222, 192, 125, 0.62);
+  border-bottom: 1px solid rgba(222, 192, 125, 0.62);
+  background: rgba(69, 5, 11, 0.24);
+}
+
+.screen-step {
+  border-right-color: rgba(222, 192, 125, 0.35);
+}
+
+.screen-step > span {
+  color: #670b13;
+  background: var(--gold-light);
+}
+
+.screen-step strong {
+  color: #fff9eb;
+  font-family: var(--font-official);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+}
+
+.screen-step p {
+  color: rgba(255, 247, 229, 0.72);
+}
+
+.progress-card {
+  border: 1px solid rgba(222, 192, 125, 0.6);
+  border-top: 0;
+  background: #720c15;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.progress-kicker {
+  color: var(--gold-light);
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.progress-head strong {
+  color: #fff9eb;
+}
+
+.progress-head small {
+  color: rgba(255, 247, 229, 0.76);
+}
+
+.ring-track {
+  stroke: rgba(234, 210, 154, 0.22);
+}
+
+.ring-value {
+  stroke: var(--gold-light);
+}
+
+.progress-ring span {
+  color: var(--gold-light);
+}
+
+.progress-track {
+  background: rgba(234, 210, 154, 0.2);
+}
+
+.progress-track i {
+  background: var(--gold-light);
+}
+
+.screen-footer {
+  color: rgba(255, 247, 229, 0.66);
+  border-top-color: rgba(222, 192, 125, 0.45);
+}
+
+.screen-footer .footer-middle {
+  color: var(--gold-light);
+}
+
+.result-view {
+  color: var(--ink);
+}
+
+.result-heading {
+  border: 1px solid var(--gold);
+  border-left: 5px solid var(--gold-light);
+  background: #fffdf8;
+}
+
+.result-heading h1 {
+  color: var(--red-900);
+  font-family: var(--font-official);
+  font-weight: 700;
+}
+
+.result-heading h1 span {
+  color: #8a191e;
+}
+
+.result-stat {
+  border-color: #d8c9ab;
+  background: #fffdf8;
+}
+
+.result-stat span {
+  color: #7c6c63;
+}
+
+.result-stat strong {
+  color: var(--ink);
+}
+
+.result-stat.featured {
+  border-color: var(--gold);
+  background: var(--red-800);
+}
+
+.result-stat.featured span {
+  color: var(--gold-light);
+}
+
+.result-stat.featured strong {
+  color: #fff9eb;
+}
+
+.candidate-results {
+  border: 1px solid #d8c9ab;
+  border-top: 3px solid var(--gold);
+  background: #fffdf8;
+}
+
+.writein-results {
+  border: 1px solid #d8c9ab;
+  border-top: 3px solid var(--gold);
+  background: #fffdf8;
+}
+
+.result-section-title h2,
+.writein-results .result-section-title h2 {
+  color: var(--red-900);
+  font-family: var(--font-official);
+  font-weight: 700;
+}
+
+.result-candidate {
+  border-bottom-color: #e7dcc8;
+}
+
+.result-rank {
+  color: #7c5d2b;
+  border-color: #d7c396;
+  background: #fbf3df;
+}
+
+.result-name {
+  color: var(--ink);
+  font-family: var(--font-official);
+  font-weight: 700;
+}
+
+.result-bar {
+  background: #eee5d5;
+}
+
+.result-bar i {
+  background: var(--red-700);
+}
+
+.result-bar-meta {
+  color: #766c63;
+}
+
+.result-votes {
+  color: var(--red-800);
+}
+
+.writein-result-row {
+  border-bottom-color: #e7dcc8;
+}
+
+.writein-result-row span {
+  color: var(--ink);
+}
+
+.writein-result-row strong {
+  color: var(--red-800);
+}
+
+.result-notice {
+  border-top-color: #e3d7c2;
+  color: #80756c;
+}
+
+.result-notice svg {
+  stroke: #8f6a29;
+}
+
+.screen-error {
+  color: #fff8e8;
+  border-color: rgba(234, 210, 154, 0.5);
+  background: #4c080d;
+}
+
+/* ----------------------------- 管理后台 ----------------------------- */
+
+.login-view {
+  background: #7a0d16;
+}
+
+.login-card {
+  border-top: 4px solid var(--gold);
+}
+
+.login-card h1 {
+  color: var(--red-900);
+}
+
+.login-form .button-primary {
+  background: var(--red-800);
+}
+
+.admin-sidebar {
+  border-right: 1px solid rgba(222, 192, 125, 0.45);
+  background: #720c15;
+}
+
+.admin-brand {
+  border-bottom-color: rgba(222, 192, 125, 0.28);
+}
+
+.admin-brand-mark {
+  color: var(--gold-light);
+  border-color: rgba(234, 210, 154, 0.62);
+}
+
+.admin-nav a.active {
+  border-left-color: var(--gold-light);
+  background: rgba(46, 4, 8, 0.3);
+}
+
+.sidebar-status {
+  border-left-color: var(--gold-light);
+  border-color: rgba(222, 192, 125, 0.25);
+  background: rgba(46, 4, 8, 0.2);
+}
+
+.sidebar-status-value i,
+[data-state="open"] .sidebar-status-value i,
+[data-state="closed"] .sidebar-status-value i {
+  background: var(--gold-light);
+}
+
+.admin-main {
+  background: #f3f0e8;
+}
+
+.admin-header {
+  border-bottom-color: #d8cebd;
+}
+
+.admin-header h1 {
+  color: var(--red-900);
+}
+
+.metric-card {
+  border-color: #d8cebd;
+  border-top-color: var(--red-700);
+  background: #fffdf9;
+}
+
+.metric-primary {
+  border-color: var(--gold);
+  border-top-color: var(--gold);
+  background: var(--red-800);
+}
+
+.metric-icon,
+.metric-icon-gold,
+.metric-icon-green,
+.metric-icon-gray {
+  color: #8a1b22;
+}
+
+.metric-bar {
+  background: #ece3d4;
+}
+
+.metric-bar i,
+.rate-bar i {
+  background: var(--red-700);
+}
+
+.admin-panel {
+  border-color: #d8cebd;
+  background: #fffdf9;
+}
+
+.panel-heading {
+  border-bottom-color: #e9dfcf;
+}
+
+.panel-heading h2 {
+  color: var(--red-900);
+}
+
+.state-chip,
+.small-count {
+  color: #7e5d25;
+  border-color: #dcc594;
+  background: #fbf3df;
+}
+
+.control-number {
+  color: var(--red-800);
+  border-color: #dcc594;
+  background: #fbf3df;
+}
+
+.live-banner {
+  border-left-color: var(--red-700);
+  background: #fbf8f2;
+}
+
+.live-badge {
+  color: var(--red-900);
+  border-color: #dcc594;
+  background: #fbf3df;
+}
+
+.live-badge i {
+  background: var(--red-700);
+}
+
+.sealed-banner {
+  border-left-color: var(--red-700);
+  background: #fbf8f2;
+}
+
+.button-danger,
+.action-panel .button-primary,
+.open-control .button-primary {
+  background: var(--red-800);
+}
+
+.result-table th {
+  color: #6f6258;
+  border-top-color: #dfd3be;
+  border-bottom-color: #d2c3a8;
+  background: #f8f3e8;
+}
+
+.result-table td {
+  border-bottom-color: #ebe2d2;
+}
+
+.candidate-cell {
+  color: var(--ink);
+}
+
+.candidate-cell i {
+  color: #795b2b;
+  border-color: #dcc594;
+  background: #fbf3df;
+}
+
+.tally-agree {
+  color: var(--red-800) !important;
+}
+
+.admin-writein-item {
+  border-color: #ddd0ba;
+  background: #fbf8f2;
+}
+
+.admin-writein-item strong {
+  color: #7e5d25;
+  background: #fbf3df;
+}
+
+.reset-panel {
+  border-left-color: var(--red-700);
+}
+
+.button-reset {
+  color: var(--red-800);
+  border-color: #d4ae72;
+}
+
+.button-reset:hover:not(:disabled) {
+  color: #fff;
+  border-color: var(--red-800);
+  background: var(--red-800);
+}
+
+.codes-dialog-card,
+.confirm-admin-card {
+  border-color: #d2c09d;
+}
+
+.code-warning,
+.reset-archive-note {
+  border-color: #dcc594;
+  background: #fbf3df;
+}
+
+.code-warning strong,
+.reset-archive-note strong {
+  color: #75551f;
+}
+
+.voting-code-item {
+  border-color: #d5c7ae;
+}
+
+@media (max-width: 780px) {
+  .admin-sidebar {
+    background: #720c15;
+  }
+
+  .admin-nav a.active {
+    border-bottom-color: var(--gold-light);
+  }
+}
+
+/* ----------------------------- 并行双选票 ----------------------------- */
+
+.contest-instructions + .contest-instructions {
+  margin-top: 9px;
+}
+
+.contest-instructions-name {
+  margin: 0 0 5px;
+  color: var(--red-900);
+  font-family: var(--font-official);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  line-height: 1.35;
+}
+
+.ballot-contest + .ballot-contest {
+  margin-top: 24px;
+  padding-top: 21px;
+  border-top: 2px solid #d8c7a3;
+}
+
+.second-contest .ballot-heading {
+  margin-bottom: 12px;
+}
+
+.second-contest .ballot-heading h1 {
+  font-size: clamp(24px, 4.1vw, 31px);
+}
+
+.second-ballot-tip {
+  margin: 0 0 14px;
+  padding: 8px 11px;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--red-700);
+  background: #fffaf0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.candidate-group-heading {
+  grid-column: 1 / -1;
+  padding: 7px 12px;
+  color: var(--red-900);
+  border-bottom: 1px solid var(--line);
+  background: #faf3e5;
+  font-family: var(--font-official);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.second-candidate-list .candidate-card {
+  padding-top: 13px;
+  padding-bottom: 12px;
+}
+
+.dual-summary {
+  display: grid;
+  gap: 5px;
+}
+
+.summary-contest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-contest-name {
+  width: 52px;
+  flex: 0 0 52px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.summary-contest .summary-count {
+  gap: 4px;
+}
+
+.summary-contest .summary-count > span {
+  display: none;
+}
+
+.summary-contest .summary-count strong {
+  font-size: 20px;
+}
+
+.dual-summary .quota-dots {
+  display: none;
+}
+
+.confirm-summary {
+  max-height: 48vh;
+  overflow-y: auto;
+}
+
+.confirm-contest-title {
+  margin: 2px 0 4px;
+  color: var(--red-800);
+  font-family: var(--font-official);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-align: left;
+}
+
+.confirm-contest-title:not(:first-child) {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #dfd2b8;
+}
+
+.second-tally-panel {
+  margin-top: 14px;
+}
+
+.second-result-table th:nth-child(2),
+.second-result-table td:nth-child(2) {
+  text-align: left;
+}
+
+.second-result-table .unit-cell {
+  color: var(--red-900);
+  font-family: var(--font-official);
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.result-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  border: 1px solid #cdb98f;
+  background: #fbf5e7;
+}
+
+.result-tab {
+  min-width: 142px;
+  padding: 10px 16px;
+  color: #765b2d;
+  border: 0;
+  border-right: 1px solid #d8c8a3;
+  background: transparent;
+  font-family: var(--font-official);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.result-tab:last-child {
+  border-right: 0;
+}
+
+.result-tab.active {
+  color: #fff;
+  background: var(--red-800);
+}
+
+.second-result-candidate-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(18px, 2vw, 34px);
+  align-content: space-evenly;
+}
+
+.second-result-candidate-list .result-candidate {
+  grid-template-columns: 26px minmax(78px, 1fr) minmax(78px, 1.25fr) 62px;
+  gap: 6px;
+  padding: clamp(4px, 0.48vh, 7px) 0;
+}
+
+.second-result-candidate-list .result-rank {
+  width: 23px;
+  height: 23px;
+  font-size: 9px;
+}
+
+.second-result-candidate-list .result-name {
+  font-size: clamp(13px, 1vw, 18px);
+}
+
+.second-result-candidate-list .result-bar-meta {
+  font-size: clamp(7px, 0.52vw, 9.5px);
+}
+
+.second-result-candidate-list .result-bar-meta span:last-child {
+  display: none;
+}
+
+.second-result-candidate-list .result-votes {
+  font-size: clamp(17px, 1.4vw, 25px);
+}

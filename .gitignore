@@ -12,3 +12,9 @@ next-env.d.ts
 Thumbs.db
 test-results/
 coverage/
+
+# 工作区内部资料（草稿、记忆、临时浏览器配置）
+.workbuddy/
+
+# 投票后端运行时数据（含管理员初始密码与当前场次状态）
+投票工具-当前成果源码/voting-tool/data/

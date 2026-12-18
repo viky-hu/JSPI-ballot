@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "投票工具-当前成果源码/**",
+    "src/lib/vendor/**",
   ]),
 ]);
 
