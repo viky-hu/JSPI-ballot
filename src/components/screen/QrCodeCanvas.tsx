@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { PALETTE } from "@/config/site";
 import qrcode from "@/lib/vendor/qrcode-generator.cjs";
 
 interface QrCodeCanvasProps {
@@ -32,9 +33,9 @@ export function QrCodeCanvas({ value, className }: QrCodeCanvasProps) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = "#FFFFFF";
+    ctx.fillStyle = PALETTE.paper;
     ctx.fillRect(0, 0, size, size);
-    ctx.fillStyle = "#102448";
+    ctx.fillStyle = PALETTE.ink;
 
     for (let row = 0; row < count; row += 1) {
       for (let col = 0; col < count; col += 1) {

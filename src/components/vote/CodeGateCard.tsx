@@ -26,10 +26,10 @@ function SegmentedCodeStrip({ clean }: { clean: string }) {
         return (
           <span
             key={offset + idx}
-            className={`font-code flex h-8 items-center justify-center rounded-lg border text-[13px] transition-all duration-150 ${
+            className={`font-code flex h-8 items-center justify-center border text-[13px] transition-all duration-150 ${
               ch
-                ? "scale-100 border-[#102448] bg-[#DCE6FF] text-[#102448]"
-                : "scale-95 border-[rgba(16,36,72,0.16)] bg-[#F5F7FB] text-[#526380]/40"
+                ? "scale-100 border-ink bg-rose text-ink"
+                : "scale-95 border-ink/16 bg-surface text-muted/40"
             }`}
           >
             {ch || "•"}
@@ -45,7 +45,7 @@ function SegmentedCodeStrip({ clean }: { clean: string }) {
       className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5"
     >
       {renderBlock(0)}
-      <span className="font-code text-[12px] text-[#526380]">—</span>
+      <span className="font-code text-[12px] text-muted">—</span>
       {renderBlock(5)}
     </div>
   );
@@ -121,10 +121,10 @@ export function CodeGateCard({
           progress={cleaned.length / 10}
           className="h-28 w-36"
         />
-        <h1 className="mt-1 mb-0 text-[25px] leading-tight font-normal text-[#102448]">
+        <h1 className="mt-1 mb-0 text-[25px] leading-tight font-normal text-ink">
           请输入投票码
         </h1>
-        <p className="mt-1 mb-0 text-[14px] text-[#526380]">
+        <p className="mt-1 mb-0 text-[14px] text-muted">
           投票码由工作人员发放，限用一次。
         </p>
       </div>
@@ -132,7 +132,7 @@ export function CodeGateCard({
       <form onSubmit={handleSubmit} className="mt-5" noValidate>
         <label
           htmlFor="voter-code-input"
-          className="block text-[14px] text-[#102448]"
+          className="block text-[14px] text-ink"
         >
           一次性投票码
         </label>
@@ -161,19 +161,19 @@ export function CodeGateCard({
                 setCodeValue(formatVoteCode(cleaned));
               }
             }}
-            className="font-code mt-2 h-14 w-full rounded-2xl border-[1.5px] border-[#102448] bg-[#F5F7FB] px-4 text-center text-[22px] tracking-[0.16em] text-[#102448] uppercase placeholder:text-[16px] placeholder:tracking-[0.1em] placeholder:text-[#526380]/55 focus:border-[#3152F4] focus:bg-[#FFFFFF] focus:outline-none"
+            className="font-code mt-2 h-14 w-full border-[1.5px] border-ink bg-surface px-4 text-center text-[22px] tracking-[0.16em] text-ink uppercase placeholder:text-[16px] placeholder:tracking-[0.1em] placeholder:text-muted focus:border-brand focus:bg-paper focus:outline-none"
           />
           <SegmentedCodeStrip clean={cleaned} />
         </div>
 
-        <p className="mt-2.5 mb-0 text-[13px] text-[#526380]">
+        <p className="mt-2.5 mb-0 text-[13px] text-muted">
           不区分大小写，可省略短横线
         </p>
 
         {errorText ? (
           <p
             role="alert"
-            className="mt-3 mb-0 rounded-xl border border-[#D93848]/30 bg-[#FFF1F2] px-3.5 py-2.5 text-[14px] text-[#B91C1C]"
+            className="mt-3 mb-0 border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-[14px] text-danger"
           >
             {errorText}
           </p>
@@ -182,15 +182,15 @@ export function CodeGateCard({
         <button
           type="submit"
           disabled={submitting}
-          className="pill-tactile--blue-shadow mt-5 flex min-h-13 w-full cursor-pointer items-center justify-center gap-2 bg-[#102448] px-6 py-3.5 text-[16px] text-[#FFFFFF] disabled:opacity-60"
+          className="button-raised--primary mt-5 flex min-h-13 w-full cursor-pointer items-center justify-center gap-2 px-6 py-3.5 text-[16px] disabled:opacity-60"
         >
           <span>{submitting ? "正在验证…" : "进入说明"}</span>
           <ArrowRightIcon className="h-4 w-4" />
         </button>
       </form>
 
-      <div className="mt-5 flex items-center gap-2 rounded-2xl border border-[rgba(16,36,72,0.12)] bg-[#F5F7FB] px-3.5 py-2.5 text-[13px] text-[#526380]">
-        <ShieldCheckIcon className="h-4 w-4 shrink-0 text-[#3152F4]" />
+      <div className="mt-5 flex items-center gap-2 border border-ink/12 bg-surface px-3.5 py-2.5 text-[13px] text-muted">
+        <ShieldCheckIcon className="h-4 w-4 shrink-0 text-brand" />
         <span>选票匿名记录，不保存投票码与任何身份信息</span>
       </div>
     </section>

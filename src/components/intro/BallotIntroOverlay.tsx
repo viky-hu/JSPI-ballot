@@ -6,7 +6,7 @@ import {
 } from "@/components/svg/BallotGlyphs";
 
 /**
- * Full-screen Police Navy intro curtain reproducing the Maggie opening:
+ * Full-screen intro curtain with separate desktop and mobile compositions.
  * - Desktop/Tablet (>= 768px): Bottom full-width row of custom SVG "BALLOT" glyphs.
  * - Mobile (< 768px): Compact full "BALLOT" wordmark near top + giant solo "A" mascot peeking from bottom.
  * Uses GPU-composited clip-path inset() for a razor-sharp horizontal upward wipe.
@@ -17,7 +17,7 @@ export function BallotIntroOverlay() {
       data-intro-overlay=""
       aria-hidden="true"
       className="fixed inset-0 z-40 overflow-hidden select-none pointer-events-none"
-      style={{ backgroundColor: PALETTE.navy }}
+      style={{ backgroundColor: PALETTE.primary }}
     >
       {/* Desktop / Tablet Stage */}
       <div
@@ -40,7 +40,7 @@ export function BallotIntroOverlay() {
               <BallotGlyph
                 char={item.char}
                 fillColor={PALETTE.paper}
-                cutoutColor={PALETTE.navy}
+                cutoutColor={PALETTE.primary}
                 className="block h-auto w-full max-h-[42vh] overflow-visible"
               />
             </div>
@@ -67,7 +67,7 @@ export function BallotIntroOverlay() {
               <BallotGlyph
                 char={item.char}
                 fillColor={PALETTE.paper}
-                cutoutColor={PALETTE.navy}
+                cutoutColor={PALETTE.primary}
                 className="block h-auto w-full overflow-visible"
               />
             </div>
@@ -80,7 +80,7 @@ export function BallotIntroOverlay() {
         >
           <MascotLetterASvg
             fillColor={PALETTE.paper}
-            cutoutColor={PALETTE.navy}
+            cutoutColor={PALETTE.primary}
             className="block h-auto w-[min(68vw,272px)] max-h-[46dvh] overflow-visible"
           />
         </div>

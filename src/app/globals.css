@@ -1,18 +1,35 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-ink: var(--site-ink);
+  --color-muted: var(--site-muted);
+  --color-surface: var(--site-surface);
+  --color-paper: var(--site-paper);
+  --color-brand: var(--site-brand);
+  --color-primary: var(--site-primary);
+  --color-primary-hover: var(--site-primary-hover);
+  --color-primary-shadow: var(--site-primary-shadow);
+  --color-vermillion-soft: var(--site-vermillion-soft);
+  --color-rose: var(--site-rose);
+  --color-rose-soft: var(--site-rose-soft);
+  --color-on-dark: var(--site-on-dark);
+  --color-screen-base: var(--site-screen-base);
+  --color-ceremony-gold: var(--site-ceremony-gold);
+  --color-success: var(--site-success);
+  --color-success-soft: var(--site-success-soft);
+  --color-danger: var(--site-danger);
+  --color-danger-soft: var(--site-danger-soft);
+  --color-danger-strong: var(--site-danger-strong);
+  --color-danger-deep: var(--site-danger-deep);
+  --color-warning-border: var(--site-warning-border);
+  --color-warning-on-dark: var(--site-warning-on-dark);
+}
+
 :root {
   color-scheme: light;
-  --color-navy: #102448;
-  --color-navy-deep: #0b1933;
-  --color-surface: #f5f7fb;
-  --color-paper: #ffffff;
-  --color-csy-blue: #3152f4;
-  --color-cobalt: #2764b5;
-  --color-ice-blue: #dce6ff;
-  --color-sky-tint: #e9f0ff;
-  --color-muted: #526380;
   --font-display:
-    "DingTalk JinBuTi", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC",
+    "Songti SC", "STSong", "SimSun", serif;
 }
 
 @layer base {
@@ -32,8 +49,8 @@
     margin: 0;
     padding: 0;
     min-height: 100dvh;
-    background: var(--color-surface);
-    color: var(--color-navy);
+    background: var(--site-surface);
+    color: var(--site-ink);
     font-family: var(--font-display);
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -53,6 +70,12 @@
   textarea,
   select {
     font: inherit;
+    border-radius: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--site-focus, var(--site-primary));
+    outline-offset: 2px;
   }
 }
 
@@ -68,69 +91,92 @@
     height: 0;
   }
 
-  /* Tactile CSY + Maggie inspired pill button */
-  .pill-tactile {
-    border: 1.5px solid var(--color-navy);
-    border-radius: 9999px;
-    box-shadow: -3px 3px 0px var(--color-navy);
+  .button-raised,
+  .button-raised--primary {
+    border: 1.5px solid var(--site-ink);
+    box-shadow: -3px 3px 0 var(--site-ink);
     transition:
       transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
       background-color 180ms ease;
   }
 
-  .pill-tactile--blue-shadow {
-    border: 1.5px solid var(--color-navy);
-    border-radius: 9999px;
-    box-shadow: -3px 3px 0px var(--color-csy-blue);
-    transition:
-      transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 180ms ease;
+  .button-raised--primary {
+    border-color: var(--site-primary-button);
+    background-color: var(--site-primary-button);
+    color: var(--site-paper);
+    box-shadow: -3px 3px 0 var(--site-primary-shadow);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .pill-tactile:hover {
+    .button-raised:hover:not(:disabled) {
       transform: translate(1px, -1px);
-      box-shadow: -4px 4px 0px var(--color-navy);
+      box-shadow: -4px 4px 0 var(--site-ink);
     }
 
-    .pill-tactile--blue-shadow:hover {
+    .button-raised--primary:hover:not(:disabled) {
       transform: translate(1px, -1px);
-      box-shadow: -4px 4px 0px var(--color-csy-blue);
+      background-color: var(--site-primary-hover);
+      box-shadow: -4px 4px 0 var(--site-primary-shadow);
     }
   }
 
-  .pill-tactile:active {
+  .button-raised:active {
     transform: translate(-2px, 2px);
-    box-shadow: -1px 1px 0px var(--color-navy);
+    box-shadow: -1px 1px 0 var(--site-ink);
   }
 
-  .pill-tactile--blue-shadow:active {
+  .button-raised--primary:active {
     transform: translate(-2px, 2px);
-    box-shadow: -1px 1px 0px var(--color-csy-blue);
+    box-shadow: -1px 1px 0 var(--site-primary-shadow);
   }
 
   .card-tactile {
-    border: 1.5px solid var(--color-navy);
-    border-radius: 22px;
-    background: var(--color-paper);
-    box-shadow: -4px 4px 0px rgba(16, 36, 72, 0.92);
+    border: 1.5px solid var(--site-ink);
+    background: var(--site-paper);
+    box-shadow: -4px 4px 0 color-mix(in srgb, var(--site-ink) 92%, transparent);
   }
 
   .card-soft {
-    border: 1.5px solid rgba(16, 36, 72, 0.14);
-    border-radius: 20px;
-    background: var(--color-paper);
-    box-shadow: 0 10px 28px -18px rgba(16, 36, 72, 0.28);
+    border: 1.5px solid color-mix(in srgb, var(--site-ink) 14%, transparent);
+    background: var(--site-paper);
+    box-shadow: 0 10px 28px -18px color-mix(in srgb, var(--site-ink) 28%, transparent);
   }
 
   .font-code {
     font-family:
       "JetBrains Mono", "Cascadia Mono", Consolas, "SFMono-Regular", ui-monospace,
-      monospace;
+      "Noto Serif SC Variable", "Source Han Serif SC", "Songti SC", "SimSun",
+      monospace, serif;
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* 思源宋体字形层级：正文偏稳，标题与强调加粗，控件和表头稍收一档 */
+body {
+  font-weight: 450;
+}
+
+h1,
+h2,
+strong,
+b {
+  font-weight: 700;
+}
+
+h3,
+h4,
+h5,
+h6,
+th,
+button {
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  font-weight: 500;
 }
 
 /* Pre-GSAP first-paint guards to eliminate FOUC before useGSAP mounts */

@@ -11,7 +11,7 @@ export interface LetterSvgProps {
  * Uses evenodd fillRule with two compact pill cutouts matching the Maggie wordmark silhouette.
  */
 export function LetterBSvg({
-  fillColor = "#FFFFFF",
+  fillColor = "var(--site-paper)",
   className,
 }: LetterSvgProps) {
   return (
@@ -41,8 +41,8 @@ export function LetterBSvg({
  * ([data-mascot-mouth]) so GSAP can animate eye alignment, blinking, and fine-pointer tracking.
  */
 export function MascotLetterASvg({
-  fillColor = "#FFFFFF",
-  cutoutColor = "#102448",
+  fillColor = "var(--site-paper)",
+  cutoutColor = "var(--site-primary)",
   className,
 }: LetterSvgProps) {
   return (
@@ -90,7 +90,7 @@ export function MascotLetterASvg({
  * Chunky rounded-top "L" (viewBox 0 0 74 110), flush at y=110.
  */
 export function LetterLSvg({
-  fillColor = "#FFFFFF",
+  fillColor = "var(--site-paper)",
   className,
 }: LetterSvgProps) {
   return (
@@ -115,7 +115,7 @@ export function LetterLSvg({
  * Features a narrow vertical slit counter echoing the A-mascot slit.
  */
 export function LetterOSvg({
-  fillColor = "#FFFFFF",
+  fillColor = "var(--site-paper)",
   className,
 }: LetterSvgProps) {
   return (
@@ -142,7 +142,7 @@ export function LetterOSvg({
  * Chunky rounded crossbar "T" (viewBox 0 0 84 110), flush at y=110.
  */
 export function LetterTSvg({
-  fillColor = "#FFFFFF",
+  fillColor = "var(--site-paper)",
   className,
 }: LetterSvgProps) {
   return (
@@ -211,7 +211,7 @@ export function BallotGlyph({
 }
 
 /**
- * Compact header mascot badge SVG (used in center home/replay pill).
+ * Compact mascot badge for the home and replay controls.
  */
 export function MascotBadgeSvg({ className }: { className?: string }) {
   return (
@@ -223,15 +223,15 @@ export function MascotBadgeSvg({ className }: { className?: string }) {
       aria-hidden="true"
     >
       <path
-        fill="#102448"
+        fill="var(--site-primary)"
         d="M 4 38 A 36 36 0 0 1 76 38 L 76 96 L 45 96 L 45 66 A 5 5 0 0 0 35 66 L 35 96 L 4 96 Z"
       />
       <g data-track-eyes="">
-        <circle cx="28" cy="34" r="4.8" fill="#F5F7FB" />
-        <circle cx="52" cy="34" r="4.8" fill="#F5F7FB" />
+        <circle cx="28" cy="34" r="4.8" fill="var(--site-surface)" />
+        <circle cx="52" cy="34" r="4.8" fill="var(--site-surface)" />
       </g>
       <path
-        fill="#F5F7FB"
+        fill="var(--site-surface)"
         d="M 34 45 L 46 45 A 6 6 0 0 1 34 45 Z"
       />
     </svg>
@@ -239,8 +239,7 @@ export function MascotBadgeSvg({ className }: { className?: string }) {
 }
 
 /**
- * Rounded-rectangle mascot plaque (replaces circular logo shells; keeps the
- * mascot's two legs fully intact inside the frame).
+ * Square plaque with the full mascot visible inside the frame.
  */
 export function MascotPlaqueSvg({ className }: { className?: string }) {
   return (
@@ -252,31 +251,29 @@ export function MascotPlaqueSvg({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Hard CSY-blue offset shadow */}
-      <rect x="0" y="6.5" width="62" height="62" rx="18" fill="#3152F4" />
-      {/* White rounded-rect plaque */}
+      {/* Offset shadow */}
+      <rect x="0" y="8" width="62" height="62" fill="var(--site-brand)" />
       <rect
         x="6"
-        y="0"
+        y="2"
         width="62"
         height="62"
-        rx="18"
-        fill="#FFFFFF"
-        stroke="#102448"
+        fill="var(--site-paper)"
+        stroke="var(--site-ceremony-gold)"
         strokeWidth="2.4"
       />
       {/* Mascot A fully contained with clear bottom margin */}
       <g transform="translate(21.8 12.3) scale(0.38)">
         <path
-          fill="#102448"
+          fill="var(--site-primary)"
           d="M 4 38 A 36 36 0 0 1 76 38 L 76 96 L 45 96 L 45 66 A 5 5 0 0 0 35 66 L 35 96 L 4 96 Z"
         />
         <g data-track-eyes="">
-          <circle cx="28" cy="34" r="4.8" fill="#FFFFFF" />
-          <circle cx="52" cy="34" r="4.8" fill="#FFFFFF" />
+          <circle cx="28" cy="34" r="4.8" fill="var(--site-paper)" />
+          <circle cx="52" cy="34" r="4.8" fill="var(--site-paper)" />
         </g>
         <path
-          fill="#FFFFFF"
+          fill="var(--site-paper)"
           d="M 34 45 L 46 45 A 6 6 0 0 1 34 45 Z"
         />
       </g>
@@ -304,15 +301,15 @@ export function PeekingMascotSvg({
         aria-hidden="true"
       >
         <path
-          fill="#102448"
+          fill="var(--site-primary)"
           d="M 0 0 L 88 0 L 88 8 A 44 44 0 0 1 0 8 Z"
         />
         <g data-track-eyes="">
-          <circle cx="30" cy="24" r="4.6" fill="#F5F7FB" />
-          <circle cx="58" cy="24" r="4.6" fill="#F5F7FB" />
+          <circle cx="30" cy="24" r="4.6" fill="var(--site-surface)" />
+          <circle cx="58" cy="24" r="4.6" fill="var(--site-surface)" />
         </g>
         <path
-          fill="#F5F7FB"
+          fill="var(--site-surface)"
           d="M 37.5 14.5 L 50.5 14.5 A 6.5 6.5 0 0 0 37.5 14.5 Z"
         />
       </svg>
@@ -328,15 +325,15 @@ export function PeekingMascotSvg({
       aria-hidden="true"
     >
       <path
-        fill="#102448"
+        fill="var(--site-primary)"
         d="M 0 0 L 12 0 A 44 44 0 0 1 12 88 L 0 88 Z"
       />
       <g data-track-eyes="">
-        <circle cx="26" cy="31" r="4.6" fill="#F5F7FB" />
-        <circle cx="26" cy="57" r="4.6" fill="#F5F7FB" />
+        <circle cx="26" cy="31" r="4.6" fill="var(--site-surface)" />
+        <circle cx="26" cy="57" r="4.6" fill="var(--site-surface)" />
       </g>
       <path
-        fill="#F5F7FB"
+        fill="var(--site-surface)"
         d="M 16.5 38 L 16.5 50 A 6 6 0 0 1 16.5 38 Z"
       />
     </svg>
@@ -344,7 +341,7 @@ export function PeekingMascotSvg({
 }
 
 /**
- * Hand-drawn CSY Royal Blue SVG underline stroke beneath the hero highlight word.
+ * Accent rule beneath the hero headline.
  */
 export function HeadlineFlourishSvg({
   className,
@@ -361,10 +358,9 @@ export function HeadlineFlourishSvg({
     >
       <path
         data-flourish-path=""
-        d="M 6 15 C 72 6 188 5 274 13"
-        stroke="#3152F4"
+        d="M 6 13 H 274"
+        stroke="var(--site-brand)"
         strokeWidth="6"
-        strokeLinecap="round"
         strokeDasharray="280"
         strokeDashoffset="280"
       />

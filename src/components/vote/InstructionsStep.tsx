@@ -58,11 +58,11 @@ export function InstructionsStep({ ballot, onStart }: InstructionsStepProps) {
   return (
     <section ref={scopeRef} className="mx-auto w-full max-w-[680px]">
       <div className="mb-5 text-center sm:text-left">
-        <h1 className="relative m-0 inline-block text-[26px] leading-tight font-normal text-[#102448] sm:text-[30px]">
+        <h1 className="relative m-0 inline-block text-[26px] leading-tight font-normal text-ink sm:text-[30px]">
           投票说明
           <HeadlineFlourishSvg className="pointer-events-none absolute -bottom-2 left-0 w-full" />
         </h1>
-        <p className="mt-3 mb-0 text-[15px] text-[#526380]">
+        <p className="mt-3 mb-0 text-[15px] text-muted">
           请阅读以下两张选票的规则说明后，再开始填写选票
         </p>
       </div>
@@ -70,17 +70,17 @@ export function InstructionsStep({ ballot, onStart }: InstructionsStepProps) {
       <div className="space-y-4">
         <article data-instruction-card="" className="card-tactile p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="m-0 text-[19px] font-normal text-[#102448]">
+            <h2 className="m-0 text-[19px] font-normal text-ink">
               一、{ballot.ballotTitle}
             </h2>
-            <span className="rounded-full border border-[#102448] bg-[#DCE6FF] px-3 py-1 text-[13px] text-[#102448]">
+            <span className="border border-ink bg-rose px-3 py-1 text-[13px] text-ink">
               最多同意 {ballot.maxApprovals} 名
             </span>
           </div>
-          <ul className="mt-3.5 mb-0 list-none space-y-2 p-0 text-[14px] leading-relaxed text-[#526380] sm:text-[15px]">
+          <ul className="mt-3.5 mb-0 list-none space-y-2 p-0 text-[14px] leading-relaxed text-muted sm:text-[15px]">
             {ballot.rules.map((rule) => (
               <li key={rule} className="flex items-start gap-2">
-                <CheckCircleIcon className="mt-1 h-4 w-4 shrink-0 text-[#3152F4]" />
+                <CheckCircleIcon className="mt-1 h-4 w-4 shrink-0 text-brand" />
                 <span>{rule}</span>
               </li>
             ))}
@@ -89,17 +89,17 @@ export function InstructionsStep({ ballot, onStart }: InstructionsStepProps) {
 
         <article data-instruction-card="" className="card-tactile p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="m-0 text-[19px] font-normal text-[#102448]">
+            <h2 className="m-0 text-[19px] font-normal text-ink">
               二、{ballot.secondBallot.ballotTitle}
             </h2>
-            <span className="rounded-full border border-[#102448] bg-[#E9F0FF] px-3 py-1 text-[13px] text-[#102448]">
+            <span className="border border-ink bg-rose-soft px-3 py-1 text-[13px] text-ink">
               最多同意 {ballot.secondBallot.maxApprovals} 名
             </span>
           </div>
-          <ul className="mt-3.5 mb-0 list-none space-y-2 p-0 text-[14px] leading-relaxed text-[#526380] sm:text-[15px]">
+          <ul className="mt-3.5 mb-0 list-none space-y-2 p-0 text-[14px] leading-relaxed text-muted sm:text-[15px]">
             {ballot.secondBallot.rules.map((rule) => (
               <li key={rule} className="flex items-start gap-2">
-                <CheckCircleIcon className="mt-1 h-4 w-4 shrink-0 text-[#3152F4]" />
+                <CheckCircleIcon className="mt-1 h-4 w-4 shrink-0 text-brand" />
                 <span>{rule}</span>
               </li>
             ))}
@@ -111,7 +111,7 @@ export function InstructionsStep({ ballot, onStart }: InstructionsStepProps) {
         <button
           type="button"
           onClick={onStart}
-          className="pill-tactile--blue-shadow flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 bg-[#102448] px-6 py-4 text-[17px] text-[#FFFFFF]"
+          className="button-raised--primary flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 px-6 py-4 text-[17px]"
         >
           <span>开始填写选票</span>
           <ArrowRightIcon className="h-4 w-4" />

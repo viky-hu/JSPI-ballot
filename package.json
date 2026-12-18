@@ -14,8 +14,8 @@
     "start:all": "node scripts/start-system.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/noto-serif-sc": "5.3.2",
     "@gsap/react": "^2.1.2",
-    "cn-fontsource-ding-talk-jin-bu-ti-regular": "1.0.3",
     "gsap": "^3.15.0",
     "next": "16.3.5",
     "react": "19.2.8",

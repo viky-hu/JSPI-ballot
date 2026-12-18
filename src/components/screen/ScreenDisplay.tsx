@@ -65,22 +65,22 @@ function WriteInCard({
 }) {
   const visible = writeIns.slice(0, 8);
   return (
-    <aside className="relative flex flex-col justify-between rounded-[26px] border-[2px] border-[#102448] bg-[#FFFFFF] p-4 text-[#102448] shadow-[-6px_6px_0_#3152F4] sm:p-5">
+    <aside className="relative flex flex-col justify-between border-[2px] border-ink bg-paper p-4 text-ink shadow-[-6px_6px_0_var(--site-brand)] sm:p-5">
       <PanelCornerMarksSvg className="opacity-60" />
       <div className="relative">
-        <div className="flex items-center justify-between gap-2 border-b border-[rgba(16,36,72,0.12)] pb-3">
-          <h3 className="m-0 text-[18px] font-normal text-[#102448]">
+        <div className="flex items-center justify-between gap-2 border-b border-ink/12 pb-3">
+          <h3 className="m-0 text-[18px] font-normal text-ink">
             另选他人
           </h3>
           {writeIns.length > 0 ? (
-            <span className="rounded-full border border-[#102448] bg-[#E9F0FF] px-2.5 py-0.5 text-[12px] text-[#102448]">
+            <span className="border border-ink bg-rose-soft px-2.5 py-0.5 text-[12px] text-ink">
               共 {writeIns.length} 人
             </span>
           ) : null}
         </div>
 
         {writeIns.length === 0 ? (
-          <div className="py-8 text-center text-[14px] text-[#526380]">
+          <div className="py-8 text-center text-[14px] text-muted">
             本次投票没有另选他人
           </div>
         ) : (
@@ -90,16 +90,16 @@ function WriteInCard({
             {visible.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center justify-between rounded-xl border border-[rgba(16,36,72,0.12)] bg-[#F5F7FB] px-3 py-2"
+                className="flex items-center justify-between border border-ink/12 bg-surface px-3 py-2"
               >
-                <span className="truncate text-[#102448]">{item.name}</span>
-                <strong className="font-code shrink-0 font-normal text-[#3152F4]">
-                  {item.agree} <small className="text-[#526380]">票</small>
+                <span className="truncate text-ink">{item.name}</span>
+                <strong className="font-code shrink-0 font-normal text-brand">
+                  {item.agree} <small className="text-muted">票</small>
                 </strong>
               </div>
             ))}
             {writeIns.length > visible.length ? (
-              <p className="mt-2 mb-0 text-[12px] text-[#526380]">
+              <p className="mt-2 mb-0 text-[12px] text-muted">
                 另有 {writeIns.length - visible.length}{" "}
                 位另选人，完整名单见导出结果。
               </p>
@@ -108,8 +108,8 @@ function WriteInCard({
         )}
       </div>
 
-      <div className="relative mt-4 flex items-start gap-2 rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#E9F0FF] p-3 text-[12px] leading-relaxed text-[#102448]">
-        <ShieldCheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#3152F4]" />
+      <div className="relative mt-4 flex items-start gap-2 border border-ink/14 bg-rose-soft p-3 text-[12px] leading-relaxed text-ink">
+        <ShieldCheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
         <span>系统自动汇总，最终结果以选举委员会审核为准。</span>
       </div>
     </aside>
@@ -127,37 +127,37 @@ function FirstResultRows({ results }: { results: CandidateResult[] }) {
           <div
             key={item.id}
             data-result-row=""
-            className="grid grid-cols-[auto_minmax(88px,140px)_1fr_auto] items-center gap-3 rounded-2xl border border-[rgba(16,36,72,0.12)] bg-[#F5F7FB] px-3.5 py-2.5 sm:gap-4"
+            className="grid grid-cols-[auto_minmax(88px,140px)_1fr_auto] items-center gap-3 border border-ink/12 bg-surface px-3.5 py-2.5 sm:gap-4"
           >
-            <span className="font-code flex h-7 w-7 items-center justify-center rounded-lg bg-[#102448] text-[12px] text-[#FFFFFF]">
+            <span className="font-code flex h-7 w-7 items-center justify-center bg-ink text-[12px] text-paper">
               {idx + 1}
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="truncate text-[16px] text-[#102448]">
+                <span className="truncate text-[16px] text-ink">
                   {item.name}
                 </span>
                 {item.note ? (
-                  <span className="shrink-0 rounded-full border border-[#102448]/15 bg-[#DCE6FF] px-1.5 py-0.5 text-[11px] text-[#102448]">
+                  <span className="shrink-0 border border-ink/15 bg-rose px-1.5 py-0.5 text-[11px] text-ink">
                     {item.note}
                   </span>
                 ) : null}
               </div>
-              <div className="text-[11px] text-[#526380]">
+              <div className="text-[11px] text-muted">
                 不同意 {item.disagree} · 弃权 {item.abstain}
               </div>
             </div>
             <div>
               <ResultBarSvg percent={percent} />
-              <div className="mt-1.5 text-[11px] text-[#526380]">
+              <div className="mt-1.5 text-[11px] text-muted">
                 同意率 {item.rate}%
               </div>
             </div>
             <div className="font-code text-right">
-              <strong className="text-[20px] font-normal text-[#102448]">
+              <strong className="text-[20px] font-normal text-ink">
                 {item.agree}
               </strong>
-              <span className="ml-1 text-[12px] text-[#526380]">票</span>
+              <span className="ml-1 text-[12px] text-muted">票</span>
             </div>
           </div>
         );
@@ -177,17 +177,17 @@ function SecondResultGrid({ results }: { results: SecondCandidateResult[] }) {
           <div
             key={item.id}
             data-result-row=""
-            className="grid grid-cols-[auto_1fr_auto] items-center gap-2.5 rounded-2xl border border-[rgba(16,36,72,0.12)] bg-[#F5F7FB] px-3 py-2"
+            className="grid grid-cols-[auto_1fr_auto] items-center gap-2.5 border border-ink/12 bg-surface px-3 py-2"
           >
-            <span className="font-code flex h-6 w-6 items-center justify-center rounded-md bg-[#102448] text-[11px] text-[#FFFFFF]">
+            <span className="font-code flex h-6 w-6 items-center justify-center bg-ink text-[11px] text-paper">
               {idx + 1}
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="truncate text-[15px] text-[#102448]">
+                <span className="truncate text-[15px] text-ink">
                   {item.name}
                 </span>
-                <span className="truncate rounded-full border border-[#102448]/15 bg-[#DCE6FF] px-2 py-0.5 text-[11px] text-[#102448]">
+                <span className="truncate border border-ink/15 bg-rose px-2 py-0.5 text-[11px] text-ink">
                   {item.group}
                 </span>
               </div>
@@ -195,16 +195,16 @@ function SecondResultGrid({ results }: { results: SecondCandidateResult[] }) {
                 <div className="flex-1">
                   <ResultBarSvg percent={percent} className="h-2" />
                 </div>
-                <span className="font-code shrink-0 text-[11px] text-[#526380]">
+                <span className="font-code shrink-0 text-[11px] text-muted">
                   {item.rate}%
                 </span>
               </div>
             </div>
             <div className="font-code text-right">
-              <strong className="text-[17px] font-normal text-[#102448]">
+              <strong className="text-[17px] font-normal text-ink">
                 {item.agree}
               </strong>
-              <span className="ml-0.5 text-[11px] text-[#526380]">票</span>
+              <span className="ml-0.5 text-[11px] text-muted">票</span>
             </div>
           </div>
         );
@@ -312,6 +312,32 @@ export function ScreenDisplay({
     ? screenState.status
     : "loading";
 
+  useGSAP(
+    () => {
+      if (status !== "draft") return;
+      const eyes = rootRef.current?.querySelector<SVGGElement>(
+        "[data-draft-emblem] [data-mascot-eyes]",
+      );
+      if (!eyes) return;
+
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap
+          .timeline({ repeat: -1, repeatDelay: 5.8, delay: 3.2 })
+          .to(eyes, {
+            transformOrigin: "50% 50%",
+            scaleY: 0.58,
+            duration: 0.1,
+            ease: "sine.in",
+          })
+          .to(eyes, { scaleY: 1, duration: 0.14, ease: "sine.out" });
+      });
+
+      return () => media.revert();
+    },
+    { scope: rootRef, dependencies: [status], revertOnUpdate: true },
+  );
+
   // GSAP choreography per screen state & result tab
   useGSAP(
     () => {
@@ -372,7 +398,6 @@ export function ScreenDisplay({
         const emblem = select<HTMLElement>("[data-draft-emblem]")[0];
         const reveals = select<HTMLElement>("[data-draft-reveal]");
         const flourish = select<SVGPathElement>("[data-flourish-path]")[0];
-        const eyes = select<SVGCircleElement>("[data-draft-card] [data-mascot-eye]");
 
         const timeline = gsap.timeline();
 
@@ -434,12 +459,6 @@ export function ScreenDisplay({
             { strokeDashoffset: 0, duration: 0.55, ease: "power2.out" },
             0.64,
           );
-        }
-        if (eyes.length) {
-          gsap
-            .timeline({ repeat: -1, repeatDelay: 3.6, delay: 1.15 })
-            .to(eyes, { scaleY: 0.14, duration: 0.08, ease: "power2.in" })
-            .to(eyes, { scaleY: 1, duration: 0.12, ease: "power2.out" });
         }
       }
 
@@ -516,7 +535,7 @@ export function ScreenDisplay({
             {
               scale: 1,
               autoAlpha: 1,
-              rotation: -4,
+              rotation: 0,
               duration: 0.45,
               ease: MOTION_EASES.stamp,
             },
@@ -610,25 +629,25 @@ export function ScreenDisplay({
       ref={rootRef}
       data-screen-status={status}
       data-screen-phase="boot"
-      className="relative flex min-h-[100dvh] flex-col overflow-x-clip bg-[#0B1933] text-[#FFFFFF]"
+      className="relative flex min-h-[100dvh] flex-col overflow-x-clip bg-screen-base text-paper"
     >
       <BlueprintOrbitBgSvg theme="dark" />
 
       {/* Top Header */}
-      <header className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/12 px-5 py-3.5 lg:px-10">
+      <header className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-ceremony-gold/45 px-5 py-3.5 lg:px-10">
         <div className="flex min-w-0 items-center gap-3.5">
           <Link
             href="/"
             aria-label="返回苏警众选首页"
-            className="shrink-0 rounded-[18px] no-underline transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93C5FD]"
+            className="shrink-0 no-underline transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-dark"
           >
             <MascotPlaqueSvg className="h-12 w-12" />
           </Link>
           <div className="min-w-0">
-            <p className="m-0 truncate text-[18px] leading-tight text-[#FFFFFF] sm:text-[22px]">
+            <p className="m-0 truncate text-[18px] leading-tight text-paper sm:text-[22px]">
               {title}
             </p>
-            <span className="block truncate text-[13px] text-[#DCE6FF]/80">
+            <span className="block truncate text-[13px] text-on-dark/80">
               {subtitle}
             </span>
           </div>
@@ -636,11 +655,11 @@ export function ScreenDisplay({
 
         <div className="flex items-center gap-3">
           {screenState?.round ? (
-            <span className="font-code rounded-full border border-white/22 bg-white/8 px-3.5 py-1.5 text-[13px] text-[#DCE6FF]">
+            <span className="font-code border border-white/22 bg-white/8 px-3.5 py-1.5 text-[13px] text-on-dark">
               第 {screenState.round} 轮
             </span>
           ) : null}
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[14px] text-[#FFFFFF]">
+          <div className="inline-flex items-center gap-2 border border-white/25 bg-white/10 px-4 py-1.5 text-[14px] text-paper">
             <ScreenLiveDotSvg tone={dotTone} />
             <span>{statusLabel}</span>
           </div>
@@ -652,14 +671,14 @@ export function ScreenDisplay({
         {status === "loading" ? (
           <section
             aria-live="polite"
-            className="relative mx-auto flex w-full max-w-[520px] flex-col items-center rounded-[30px] border-[2px] border-[#102448] bg-[#FFFFFF] px-8 py-14 text-center text-[#102448] shadow-[-7px_7px_0_#3152F4]"
+            className="relative mx-auto flex w-full max-w-[520px] flex-col items-center border-[2px] border-ink bg-paper px-8 py-14 text-center text-ink shadow-[-7px_7px_0_var(--site-brand)]"
           >
             <PanelCornerMarksSvg className="opacity-60" />
             <ScreenSpinnerSvg className="relative h-14 w-14" />
-            <p className="relative mt-5 mb-0 text-[17px] text-[#102448]">
+            <p className="relative mt-5 mb-0 text-[17px] text-ink">
               正在同步会场实时状态…
             </p>
-            <p className="relative mt-1.5 mb-0 text-[13px] text-[#526380]">
+            <p className="relative mt-1.5 mb-0 text-[13px] text-muted">
               请稍候，实时进度将自动呈现
             </p>
           </section>
@@ -668,7 +687,7 @@ export function ScreenDisplay({
         {status === "draft" ? (
           <section
             data-draft-card=""
-            className="relative mx-auto w-full max-w-[820px] overflow-hidden rounded-[34px] border-[2.5px] border-[#102448] bg-[#FFFFFF] px-6 py-10 text-center text-[#102448] shadow-[-8px_8px_0_#3152F4] sm:px-12 sm:py-12"
+            className="relative mx-auto w-full max-w-[820px] overflow-hidden border-[2.5px] border-ink bg-paper px-6 py-10 text-center text-ink shadow-[-8px_8px_0_var(--site-brand)] sm:px-12 sm:py-12"
           >
             <PanelCornerMarksSvg className="opacity-70" />
 
@@ -682,25 +701,25 @@ export function ScreenDisplay({
             <div data-draft-reveal="" className="relative mt-5 flex justify-center">
               <span
                 data-draft-stamp=""
-                className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#102448] bg-[#3152F4] px-4 py-1.5 text-[13px] text-[#FFFFFF] shadow-[-3px_3px_0_#102448]"
+                className="inline-flex items-center gap-2 border-[1.5px] border-ink bg-brand px-4 py-1.5 text-[13px] text-paper shadow-[-3px_3px_0_var(--site-ink)]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-paper" />
                 会前准备中
               </span>
             </div>
 
             <p
               data-draft-reveal=""
-              className="relative mt-5 mb-0 text-[15px] text-[#526380] sm:text-[16px]"
+              className="relative mt-5 mb-0 text-[15px] text-muted sm:text-[16px]"
             >
               {subtitle}
             </p>
 
             <h1
               data-draft-reveal=""
-              className="relative mt-2 mb-0 text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.1] font-normal text-[#102448]"
+              className="relative mt-2 mb-0 text-[clamp(2.4rem,5.4vw,4.1rem)] leading-[1.1] font-normal text-ink"
             >
-              投票<span className="relative inline-block text-[#3152F4]">
+              投票<span className="relative inline-block text-brand">
                 即将开始
                 <HeadlineFlourishSvg className="pointer-events-none absolute -bottom-2 left-1/2 w-[92%] -translate-x-1/2" />
               </span>
@@ -708,7 +727,7 @@ export function ScreenDisplay({
 
             <p
               data-draft-reveal=""
-              className="relative mt-7 mb-0 text-[15px] leading-relaxed text-[#526380] sm:text-[17px]"
+              className="relative mt-7 mb-0 text-[15px] leading-relaxed text-muted sm:text-[17px]"
             >
               请等待工作人员宣布投票开始后扫码进入
             </p>
@@ -720,9 +739,9 @@ export function ScreenDisplay({
               {draftAssurances.map(({ id, label, Icon }) => (
                 <li
                   key={id}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(16,36,72,0.16)] bg-[#F5F7FB] px-3.5 py-2 text-[13px] text-[#102448]"
+                  className="inline-flex items-center gap-1.5 border border-ink/16 bg-surface px-3.5 py-2 text-[13px] text-ink"
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-[#3152F4]" />
+                  <Icon className="h-4 w-4 shrink-0 text-brand" />
                   <span>{label}</span>
                 </li>
               ))}
@@ -735,31 +754,31 @@ export function ScreenDisplay({
             {/* Left: QR Panel with SVG Scanner Frame */}
             <div
               data-open-panel=""
-              className="relative rounded-[28px] border-[2.5px] border-[#102448] bg-[#FFFFFF] p-6 text-center text-[#102448] shadow-[-7px_7px_0_#3152F4]"
+              className="relative border-[2.5px] border-ink bg-paper p-6 text-center text-ink shadow-[-7px_7px_0_var(--site-brand)]"
             >
               <PanelCornerMarksSvg className="opacity-60" />
-              <div className="relative inline-flex items-center gap-1.5 rounded-full border border-[#102448] bg-[#E9F0FF] px-3.5 py-1.5 text-[13px] text-[#102448] shadow-[-2px_2px_0_#102448]">
-                <ShieldCheckIcon className="h-4 w-4 text-[#3152F4]" />
+              <div className="relative inline-flex items-center gap-1.5 border border-ink bg-rose-soft px-3.5 py-1.5 text-[13px] text-ink shadow-[-2px_2px_0_var(--site-ink)]">
+                <ShieldCheckIcon className="h-4 w-4 text-brand" />
                 无记名投票 · 一人一票
               </div>
-              <div className="relative mx-auto mt-4 w-full max-w-[270px] rounded-2xl border-[1.5px] border-[#102448] bg-[#FFFFFF] p-4">
+              <div className="relative mx-auto mt-4 w-full max-w-[270px] border-[1.5px] border-ink bg-paper p-4">
                 <QrScannerFrameSvg />
                 <QrCodeCanvas
                   value={voteUrl}
                   className="relative z-10 block h-auto w-full"
                 />
               </div>
-              <h2 className="relative mt-4 mb-0 text-[21px] font-normal text-[#102448]">
+              <h2 className="relative mt-4 mb-0 text-[21px] font-normal text-ink">
                 微信扫码填写选票
               </h2>
-              <p className="relative mt-2 mb-0 text-[12px] text-[#526380]">
+              <p className="relative mt-2 mb-0 text-[12px] text-muted">
                 或使用手机浏览器访问
               </p>
-              <p className="font-code relative mt-1.5 mb-0 rounded-xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] px-3 py-2 text-[14px] break-all text-[#102448]">
+              <p className="font-code relative mt-1.5 mb-0 border border-ink/14 bg-surface px-3 py-2 text-[14px] break-all text-ink">
                 {voteUrl}
               </p>
-              <div className="relative mt-3 inline-flex items-center gap-1.5 text-[13px] text-[#526380]">
-                <ShieldCheckIcon className="h-4 w-4 text-[#3152F4]" />
+              <div className="relative mt-3 inline-flex items-center gap-1.5 text-[13px] text-muted">
+                <ShieldCheckIcon className="h-4 w-4 text-brand" />
                 <span>匿名投票 · 无需安装</span>
               </div>
             </div>
@@ -767,11 +786,11 @@ export function ScreenDisplay({
             {/* Right: Instructions + Telemetry Progress Gauge */}
             <div className="flex flex-col gap-5">
               <div data-open-panel="">
-                <h1 className="m-0 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.12] font-normal text-[#FFFFFF]">
+                <h1 className="m-0 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.12] font-normal text-paper">
                   请使用微信{" "}
-                  <span className="text-[#93C5FD]">扫描二维码投票</span>
+                  <span className="text-on-dark">扫描二维码投票</span>
                 </h1>
-                <p className="mt-2 mb-0 text-[16px] text-[#DCE6FF]/85 sm:text-[18px]">
+                <p className="mt-2 mb-0 text-[16px] text-on-dark/85 sm:text-[18px]">
                   扫码进入「苏警众选」主页后点击投票通道，每位代表限投一票，提交后不可修改。
                 </p>
               </div>
@@ -781,15 +800,15 @@ export function ScreenDisplay({
                   <div
                     key={step.index}
                     data-open-step=""
-                    className="relative rounded-2xl border-[1.5px] border-[#102448] bg-[#FFFFFF] p-4 text-[#102448] shadow-[-3px_3px_0_#3152F4]"
+                    className="relative border-[1.5px] border-ink bg-paper p-4 text-ink shadow-[-3px_3px_0_var(--site-brand)]"
                   >
-                    <span className="font-code inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#102448] bg-[#102448] text-[13px] text-[#FFFFFF]">
+                    <span className="font-code inline-flex h-7 w-7 items-center justify-center border border-ink bg-ink text-[13px] text-paper">
                       {step.index}
                     </span>
-                    <div className="mt-3 text-[17px] text-[#102448]">
+                    <div className="mt-3 text-[17px] text-ink">
                       {step.title}
                     </div>
-                    <p className="mt-1 mb-0 text-[13px] text-[#526380]">
+                    <p className="mt-1 mb-0 text-[13px] text-muted">
                       {step.detail}
                     </p>
                   </div>
@@ -798,19 +817,19 @@ export function ScreenDisplay({
 
               <div
                 data-open-panel=""
-                className="relative overflow-hidden rounded-[26px] border-[2.5px] border-[#102448] bg-[#FFFFFF] p-5 text-[#102448] shadow-[-6px_6px_0_#3152F4] sm:p-6"
+                className="relative overflow-hidden border-[2.5px] border-ink bg-paper p-5 text-ink shadow-[-6px_6px_0_var(--site-brand)] sm:p-6"
               >
                 <PanelCornerMarksSvg className="opacity-55" />
                 <div className="relative flex items-center justify-between gap-4">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] px-2.5 py-1 text-[12px] text-[#526380]">
+                    <span className="inline-flex items-center gap-1.5 border border-ink/14 bg-surface px-2.5 py-1 text-[12px] text-muted">
                       实时投票进度（期间不显示候选人得票）
                     </span>
                     <div className="font-code mt-2 flex items-baseline gap-2">
-                      <strong className="text-[42px] leading-none font-normal text-[#102448] sm:text-[52px]">
+                      <strong className="text-[42px] leading-none font-normal text-ink sm:text-[52px]">
                         {animatedSubmitted}
                       </strong>
-                      <span className="text-[18px] text-[#526380]">
+                      <span className="text-[18px] text-muted">
                         / {total} 人已投票
                       </span>
                     </div>
@@ -825,10 +844,10 @@ export function ScreenDisplay({
                   aria-valuemax={100}
                   aria-valuenow={percent}
                   aria-valuetext={`已投票 ${submitted} / ${total}`}
-                  className="relative mt-4 h-4 overflow-hidden rounded-full border-[1.5px] border-[#102448] bg-[#DCE6FF]"
+                  className="relative mt-4 h-4 overflow-hidden border-[1.5px] border-ink bg-rose"
                 >
                   <div
-                    className="h-full w-full origin-left bg-[#3152F4] transition-transform duration-500"
+                    className="h-full w-full origin-left bg-brand transition-transform duration-500"
                     style={{ transform: `scaleX(${percent / 100})` }}
                   />
                 </div>
@@ -847,26 +866,26 @@ export function ScreenDisplay({
                     className="h-14 w-14 shrink-0"
                   />
                 </div>
-                <h1 className="m-0 text-[24px] font-normal text-[#FFFFFF] sm:text-[28px]">
+                <h1 className="m-0 text-[24px] font-normal text-paper sm:text-[28px]">
                   投票已结束{" "}
-                  <span className="text-[#93C5FD]">· 最终计票结果</span>
+                  <span className="text-on-dark">· 最终计票结果</span>
                 </h1>
               </div>
 
               <div
                 role="tablist"
                 aria-label="选票结果切换"
-                className="inline-flex rounded-full border-[1.5px] border-white/25 bg-white/8 p-1"
+                className="inline-flex border-[1.5px] border-white/25 bg-white/8 p-1"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === "first"}
                   onClick={() => setActiveTab("first")}
-                  className={`min-h-10 cursor-pointer rounded-full px-5 py-1.5 text-[14px] transition-colors ${
+                  className={`min-h-11 cursor-pointer px-5 py-1.5 text-[14px] transition-colors focus-visible:outline-on-dark ${
                     activeTab === "first"
-                      ? "bg-[#FFFFFF] text-[#102448] shadow-[-2px_2px_0_#3152F4]"
-                      : "text-[#DCE6FF] hover:text-[#FFFFFF]"
+                      ? "bg-paper text-ink shadow-[-2px_2px_0_var(--site-brand)]"
+                      : "text-on-dark hover:text-paper"
                   }`}
                 >
                   主席团选票
@@ -876,10 +895,10 @@ export function ScreenDisplay({
                   role="tab"
                   aria-selected={activeTab === "second"}
                   onClick={() => setActiveTab("second")}
-                  className={`min-h-10 cursor-pointer rounded-full px-5 py-1.5 text-[14px] transition-colors ${
+                  className={`min-h-11 cursor-pointer px-5 py-1.5 text-[14px] transition-colors focus-visible:outline-on-dark ${
                     activeTab === "second"
-                      ? "bg-[#FFFFFF] text-[#102448] shadow-[-2px_2px_0_#3152F4]"
-                      : "text-[#DCE6FF] hover:text-[#FFFFFF]"
+                      ? "bg-paper text-ink shadow-[-2px_2px_0_var(--site-brand)]"
+                      : "text-on-dark hover:text-paper"
                   }`}
                 >
                   常任代表选票
@@ -889,47 +908,47 @@ export function ScreenDisplay({
 
             {/* KPI Row: crisp paper tiles */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border-[2px] border-[#102448] bg-[#FFFFFF] px-4 py-3 text-[#102448] shadow-[-4px_4px_0_#3152F4]">
-                <div className="text-[12px] text-[#526380]">已投票代表</div>
-                <div className="font-code mt-0.5 text-[24px] text-[#102448]">
+              <div className="border-[2px] border-ink bg-paper px-4 py-3 text-ink shadow-[-4px_4px_0_var(--site-brand)]">
+                <div className="text-[12px] text-muted">已投票代表</div>
+                <div className="font-code mt-0.5 text-[24px] text-ink">
                   {animatedSubmitted}
-                  <span className="ml-1 text-[13px] text-[#526380]">人</span>
+                  <span className="ml-1 text-[13px] text-muted">人</span>
                 </div>
               </div>
-              <div className="rounded-2xl border-[1.5px] border-[#102448] bg-[#FFFFFF] px-4 py-3 text-[#102448] shadow-[-4px_4px_0_#2764B5]">
-                <div className="text-[12px] text-[#526380]">有效票</div>
-                <div className="font-code mt-0.5 text-[24px] text-[#102448]">
+              <div className="border-[1.5px] border-ink bg-paper px-4 py-3 text-ink shadow-[-4px_4px_0_var(--site-primary)]">
+                <div className="text-[12px] text-muted">有效票</div>
+                <div className="font-code mt-0.5 text-[24px] text-ink">
                   {animatedValid}
-                  <span className="ml-1 text-[13px] text-[#526380]">张</span>
+                  <span className="ml-1 text-[13px] text-muted">张</span>
                 </div>
               </div>
-              <div className="rounded-2xl border-[1.5px] border-[#102448] bg-[#FFFFFF] px-4 py-3 text-[#102448] shadow-[-4px_4px_0_#2764B5]">
-                <div className="text-[12px] text-[#526380]">无效票</div>
-                <div className="font-code mt-0.5 text-[24px] text-[#102448]">
+              <div className="border-[1.5px] border-ink bg-paper px-4 py-3 text-ink shadow-[-4px_4px_0_var(--site-primary)]">
+                <div className="text-[12px] text-muted">无效票</div>
+                <div className="font-code mt-0.5 text-[24px] text-ink">
                   {animatedInvalid}
-                  <span className="ml-1 text-[13px] text-[#526380]">张</span>
+                  <span className="ml-1 text-[13px] text-muted">张</span>
                 </div>
               </div>
-              <div className="rounded-2xl border-[1.5px] border-[#102448] bg-[#FFFFFF] px-4 py-3 text-[#102448] shadow-[-4px_4px_0_#2764B5]">
-                <div className="text-[12px] text-[#526380]">投票率</div>
-                <div className="font-code mt-0.5 text-[24px] text-[#102448]">
+              <div className="border-[1.5px] border-ink bg-paper px-4 py-3 text-ink shadow-[-4px_4px_0_var(--site-primary)]">
+                <div className="text-[12px] text-muted">投票率</div>
+                <div className="font-code mt-0.5 text-[24px] text-ink">
                   {animatedTurnout}
-                  <span className="ml-1 text-[13px] text-[#526380]">%</span>
+                  <span className="ml-1 text-[13px] text-muted">%</span>
                 </div>
               </div>
             </div>
 
             {/* Results Grid */}
             <div className="grid flex-1 grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_320px]">
-              <section className="relative rounded-[28px] border-[2px] border-[#102448] bg-[#FFFFFF] p-4 text-[#102448] shadow-[-6px_6px_0_#3152F4] sm:p-5">
+              <section className="relative border-[2px] border-ink bg-paper p-4 text-ink shadow-[-6px_6px_0_var(--site-brand)] sm:p-5">
                 <PanelCornerMarksSvg className="opacity-55" />
-                <div className="relative mb-3 flex items-center justify-between gap-2 border-b border-[rgba(16,36,72,0.12)] pb-2.5">
-                  <h2 className="m-0 text-[18px] font-normal text-[#102448]">
+                <div className="relative mb-3 flex items-center justify-between gap-2 border-b border-ink/12 pb-2.5">
+                  <h2 className="m-0 text-[18px] font-normal text-ink">
                     {activeTab === "first"
                       ? "主席团候选人计票结果"
                       : "常任代表候选人计票结果"}
                   </h2>
-                  <span className="text-[12px] text-[#526380]">
+                  <span className="text-[12px] text-muted">
                     按同意票统计
                   </span>
                 </div>
@@ -957,7 +976,7 @@ export function ScreenDisplay({
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/12 px-5 py-2.5 text-[13px] text-[#DCE6FF]/80 lg:px-10">
+      <footer className="relative z-10 flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-white/12 px-5 py-2.5 text-[13px] text-on-dark/80 lg:px-10">
         <span className="truncate">
           {title} · {subtitle}
         </span>
@@ -969,7 +988,7 @@ export function ScreenDisplay({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-14 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#FBBF24] bg-[#0B1933]/95 px-4 py-2 text-[13px] text-[#FDE68A] shadow-lg"
+          className="fixed bottom-14 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 border border-warning-border bg-screen-base/95 px-4 py-2 text-[13px] text-warning-on-dark shadow-lg"
         >
           <AlertTriangleIcon className="h-4 w-4 shrink-0" />
           <span>{connectionIssue}</span>

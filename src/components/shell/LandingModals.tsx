@@ -38,10 +38,10 @@ function CodeSlotStrip({ clean }: { clean: string }) {
         return (
           <span
             key={offset + idx}
-            className={`font-code flex h-8 items-center justify-center rounded-lg border text-[13px] transition-all duration-150 ${
+            className={`font-code flex h-8 items-center justify-center border text-[13px] transition-all duration-150 ${
               ch
-                ? "scale-100 border-[#102448] bg-[#DCE6FF] text-[#102448]"
-                : "scale-95 border-[rgba(16,36,72,0.16)] bg-[#F5F7FB] text-[#526380]/40"
+                ? "scale-100 border-ink bg-rose text-ink"
+                : "scale-95 border-ink/16 bg-surface text-muted/40"
             }`}
           >
             {ch || "•"}
@@ -57,7 +57,7 @@ function CodeSlotStrip({ clean }: { clean: string }) {
       className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-1.5"
     >
       {renderHalf(0)}
-      <span className="font-code text-[12px] text-[#526380]">—</span>
+      <span className="font-code text-[12px] text-muted">—</span>
       {renderHalf(5)}
     </div>
   );
@@ -173,7 +173,7 @@ function QuickCodeModalContent({
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-code-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1933]/55 px-4 py-6 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 px-4 py-6 backdrop-blur-xs"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -186,23 +186,23 @@ function QuickCodeModalContent({
           type="button"
           onClick={onClose}
           aria-label="关闭窗口"
-          className="absolute top-4 right-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[rgba(16,36,72,0.16)] bg-[#F5F7FB] text-[#102448] transition-colors hover:bg-[#DCE6FF]"
+          className="absolute top-4 right-4 flex h-11 w-11 cursor-pointer items-center justify-center border border-ink/16 bg-surface text-ink transition-colors hover:bg-rose"
         >
           <CloseIcon className="h-5 w-5" />
         </button>
 
         <div className="flex items-center gap-3 pr-10">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#102448] bg-[#DCE6FF] text-[#102448]">
-            <KeyCodeIcon className="h-5 w-5 text-[#3152F4]" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-ink bg-rose text-ink">
+            <KeyCodeIcon className="h-5 w-5 text-brand" />
           </div>
           <div>
             <h2
               id="quick-code-title"
-              className="m-0 text-[21px] leading-tight font-normal text-[#102448]"
+              className="m-0 text-[21px] leading-tight font-normal text-ink"
             >
               输入一次性投票码
             </h2>
-            <p className="mt-0.5 text-[13px] text-[#526380]">
+            <p className="mt-0.5 text-[13px] text-muted">
               当前场次状态：{statusLabel}
             </p>
           </div>
@@ -220,7 +220,7 @@ function QuickCodeModalContent({
 
             <label
               htmlFor="quick-code-input"
-              className="block text-[14px] text-[#102448]"
+              className="block text-[14px] text-ink"
             >
               票面 10 位投票码（不区分大小写，可省略短横线）
             </label>
@@ -244,7 +244,7 @@ function QuickCodeModalContent({
                 onBlur={() => {
                   if (cleaned.length === 10) setCodeValue(formatVoteCode(cleaned));
                 }}
-                className="font-code mt-2 h-13 w-full rounded-2xl border-[1.5px] border-[#102448] bg-[#F5F7FB] px-4 text-center text-[20px] tracking-[0.14em] text-[#102448] uppercase placeholder:text-[15px] placeholder:tracking-normal placeholder:text-[#526380]/60 focus:border-[#3152F4] focus:bg-[#FFFFFF] focus:outline-none"
+                className="font-code mt-2 h-13 w-full border-[1.5px] border-ink bg-surface px-4 text-center text-[20px] tracking-[0.14em] text-ink uppercase placeholder:text-[15px] placeholder:tracking-normal placeholder:text-muted focus:border-brand focus:bg-paper focus:outline-none"
               />
               <CodeSlotStrip clean={cleaned} />
             </div>
@@ -252,7 +252,7 @@ function QuickCodeModalContent({
             {errorText ? (
               <p
                 role="alert"
-                className="mt-3 rounded-xl border border-[#D93848]/30 bg-[#FFF1F2] px-3.5 py-2 text-[13px] text-[#B91C1C]"
+                className="mt-3 border border-danger/30 bg-danger-soft px-3.5 py-2 text-[13px] text-danger"
               >
                 {errorText}
               </p>
@@ -262,7 +262,7 @@ function QuickCodeModalContent({
               <button
                 type="submit"
                 disabled={submitting}
-                className="pill-tactile--blue-shadow flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 bg-[#102448] px-5 py-3 text-[16px] text-[#FFFFFF] disabled:opacity-60"
+                className="button-raised--primary flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 px-5 py-3 text-[16px] disabled:opacity-60"
               >
                 <span>{submitting ? "正在验证…" : "核验并进入选票"}</span>
                 <ArrowRightIcon className="h-4 w-4" />
@@ -270,8 +270,8 @@ function QuickCodeModalContent({
             </div>
           </form>
         ) : (
-          <div className="mt-5 rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] p-4">
-            <p className="m-0 text-[15px] leading-relaxed text-[#102448]">
+          <div className="mt-5 border border-ink/14 bg-surface p-4">
+            <p className="m-0 text-[15px] leading-relaxed text-ink">
               {backendOffline
                 ? "暂未连接到投票服务，请确认现场服务端已启动后再试。"
                 : publicState?.status === "closed"
@@ -283,9 +283,9 @@ function QuickCodeModalContent({
                 type="button"
                 onClick={handleRefresh}
                 disabled={refreshing}
-                className="pill-tactile flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-[#FFFFFF] px-4 py-2 text-[14px] text-[#102448]"
+                className="button-raised flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-paper px-4 py-2 text-[14px] text-ink"
               >
-                <RefreshIcon className="h-4 w-4 text-[#3152F4]" />
+                <RefreshIcon className="h-4 w-4 text-brand" />
                 <span>{refreshing ? "刷新中…" : "刷新状态"}</span>
               </button>
               <button
@@ -294,17 +294,17 @@ function QuickCodeModalContent({
                   onClose();
                   router.push("/vote");
                 }}
-                className="pill-tactile flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-[#DCE6FF] px-4 py-2 text-[14px] text-[#102448]"
+                className="button-raised flex min-h-11 cursor-pointer items-center justify-center gap-2 bg-rose px-4 py-2 text-[14px] text-ink"
               >
-                <BallotBoxIcon className="h-4 w-4 text-[#3152F4]" />
+                <BallotBoxIcon className="h-4 w-4 text-brand" />
                 <span>前往投票通道</span>
               </button>
             </div>
           </div>
         )}
 
-        <p className="mt-4 flex items-center gap-2 text-[13px] text-[#526380]">
-          <ShieldCheckIcon className="h-4 w-4 shrink-0 text-[#3152F4]" />
+        <p className="mt-4 flex items-center gap-2 text-[13px] text-muted">
+          <ShieldCheckIcon className="h-4 w-4 shrink-0 text-brand" />
           <span>无记名投票，选票与票码摘要分离保存，不记录个人身份</span>
         </p>
       </div>
@@ -347,7 +347,7 @@ export function GuideModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="guide-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1933]/55 px-4 py-6 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/55 px-4 py-6 backdrop-blur-xs"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -360,51 +360,51 @@ export function GuideModal({
           type="button"
           onClick={onClose}
           aria-label="关闭投票说明"
-          className="absolute top-4 right-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[rgba(16,36,72,0.16)] bg-[#F5F7FB] text-[#102448] transition-colors hover:bg-[#DCE6FF]"
+          className="absolute top-4 right-4 flex h-11 w-11 cursor-pointer items-center justify-center border border-ink/16 bg-surface text-ink transition-colors hover:bg-rose"
         >
           <CloseIcon className="h-5 w-5" />
         </button>
 
         <h2
           id="guide-modal-title"
-          className="m-0 pr-12 text-[22px] font-normal text-[#102448]"
+          className="m-0 pr-12 text-[22px] font-normal text-ink"
         >
           {publicState?.title || "江苏警官学院第八次学生代表大会"}
         </h2>
-        <p className="mt-1 text-[14px] text-[#526380]">
+        <p className="mt-1 text-[14px] text-muted">
           {publicState?.subtitle || "学生会主席团及常任代表选举"} · 投票规则说明
         </p>
 
-        <div className="mt-5 space-y-3.5 text-[14px] leading-relaxed text-[#102448]">
-          <div className="rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] p-4">
+        <div className="mt-5 space-y-3.5 text-[14px] leading-relaxed text-ink">
+          <div className="border border-ink/14 bg-surface p-4">
             <div className="flex items-center justify-between gap-2">
-              <strong className="text-[15px] font-normal text-[#102448]">
+              <strong className="text-[15px] font-normal text-ink">
                 一、学生会主席团成员选票
               </strong>
-              <span className="rounded-full bg-[#DCE6FF] px-2.5 py-0.5 text-[12px] text-[#102448]">
+              <span className="bg-rose px-2.5 py-0.5 text-[12px] text-ink">
                 最多同意 5 名
               </span>
             </div>
-            <p className="mt-2 mb-0 text-[#526380]">
+            <p className="mt-2 mb-0 text-muted">
               共 7 名候选人、应选 5 名，支持另选他人；对每位候选人选择「同意」「不同意」或「弃权」，含另选人在内同意人数不得超过 5 名。
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] p-4">
+          <div className="border border-ink/14 bg-surface p-4">
             <div className="flex items-center justify-between gap-2">
-              <strong className="text-[15px] font-normal text-[#102448]">
+              <strong className="text-[15px] font-normal text-ink">
                 二、学代会常任代表选票
               </strong>
-              <span className="rounded-full bg-[#DCE6FF] px-2.5 py-0.5 text-[12px] text-[#102448]">
+              <span className="bg-rose px-2.5 py-0.5 text-[12px] text-ink">
                 最多同意 10 名
               </span>
             </div>
-            <p className="mt-2 mb-0 text-[#526380]">
+            <p className="mt-2 mb-0 text-muted">
               共 20 名候选人、来自 10 个选举单位、应选 10 名；每个选举单位最多同意 1 名，支持另选他人，含另选人在内总同意人数不得超过 10 名。
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#E9F0FF]/65 p-4 text-[13px] text-[#102448]">
+          <div className="border border-ink/14 bg-rose-soft/65 p-4 text-[13px] text-ink">
             代表使用现场随机发放的 10 位一次性投票码登录并统一提交两张选票；提交后投票码立即失效且无法修改，全程不记录任何身份信息。
           </div>
         </div>
@@ -413,14 +413,14 @@ export function GuideModal({
           <button
             type="button"
             onClick={onClose}
-            className="pill-tactile min-h-11 cursor-pointer bg-[#FFFFFF] px-5 py-2 text-[14px] text-[#102448]"
+            className="button-raised min-h-11 cursor-pointer bg-paper px-5 py-2 text-[14px] text-ink"
           >
             关闭
           </button>
           <button
             type="button"
             onClick={onGoVote}
-            className="pill-tactile--blue-shadow flex min-h-11 cursor-pointer items-center gap-2 bg-[#102448] px-5 py-2 text-[14px] text-[#FFFFFF]"
+            className="button-raised--primary flex min-h-11 cursor-pointer items-center gap-2 px-5 py-2 text-[14px]"
           >
             <BallotBoxIcon className="h-4 w-4" />
             <span>前往投票通道</span>

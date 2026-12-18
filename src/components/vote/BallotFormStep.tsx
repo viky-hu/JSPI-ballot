@@ -64,8 +64,8 @@ function QuotaDots({ max, filled }: { max: number; filled: number }) {
           key={idx}
           className={`h-2.5 w-2.5 rounded-full transition-all duration-200 ${
             idx < filled
-              ? "scale-100 bg-[#3152F4]"
-              : "scale-90 bg-[#102448]/15"
+              ? "scale-100 bg-brand"
+              : "scale-90 bg-ink/15"
           }`}
         />
       ))}
@@ -109,11 +109,15 @@ function CandidateChoiceButtons({
   candidateName,
   selected,
   disabled,
+  agreementLocked = false,
+  agreementLockDescriptionId,
   onSelect,
 }: {
   candidateName: string;
   selected?: VoteChoice;
   disabled: boolean;
+  agreementLocked?: boolean;
+  agreementLockDescriptionId?: string;
   onSelect: (choice: VoteChoice, buttonEl: HTMLButtonElement) => void;
 }) {
   return (
@@ -124,18 +128,19 @@ function CandidateChoiceButtons({
     >
       {CHOICE_META.map((item) => {
         const active = selected === item.value;
+        const isAgreementLocked = item.value === "agree" && agreementLocked;
         let activeClass =
-          "border-[rgba(16,36,72,0.18)] bg-[#F5F7FB] text-[#102448] hover:bg-[#E9F0FF]";
+          "border-ink/18 bg-surface text-ink hover:bg-rose-soft";
         if (active) {
           if (item.value === "agree") {
             activeClass =
-              "border-[#102448] bg-[#3152F4] text-[#FFFFFF] shadow-[-2px_2px_0_#102448]";
+              "border-success bg-success text-paper shadow-[-2px_2px_0_var(--site-ink)]";
           } else if (item.value === "disagree") {
             activeClass =
-              "border-[#991B1B] bg-[#D93848] text-[#FFFFFF] shadow-[-2px_2px_0_#7F1D1D]";
+              "border-danger-deep bg-danger text-paper shadow-[-2px_2px_0_var(--site-danger-deep)]";
           } else {
             activeClass =
-              "border-[#102448] bg-[#526380] text-[#FFFFFF] shadow-[-2px_2px_0_#102448]";
+              "border-ink bg-muted text-paper shadow-[-2px_2px_0_var(--site-ink)]";
           }
         }
         return (
@@ -144,10 +149,18 @@ function CandidateChoiceButtons({
             type="button"
             role="radio"
             aria-checked={active}
-            aria-label={`${item.label}${candidateName}`}
-            disabled={disabled}
+            aria-label={
+              isAgreementLocked
+                ? `${item.label}${candidateName}，本选举单位同意名额已用完`
+                : `${item.label}${candidateName}`
+            }
+            aria-describedby={
+              isAgreementLocked ? agreementLockDescriptionId : undefined
+            }
+            title={isAgreementLocked ? "本选举单位同意名额已用完" : undefined}
+            disabled={disabled || isAgreementLocked}
             onClick={(event) => onSelect(item.value, event.currentTarget)}
-            className={`flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border-[1.5px] px-2 py-2 text-[14px] transition-colors disabled:opacity-60 ${activeClass}`}
+            className={`flex min-h-11 cursor-pointer items-center justify-center gap-1.5 border-[1.5px] px-2 py-2 text-[14px] transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${activeClass}`}
           >
             <ChoiceMarkSvg
               choice={item.value}
@@ -539,7 +552,7 @@ export function BallotFormStep({
       className="mx-auto w-full max-w-[880px] pb-32"
     >
       {/* Top quick contest bar */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border-[1.5px] border-[#102448] bg-[#FFFFFF] px-3.5 py-2.5 shadow-[-3px_3px_0_#102448]">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2.5 border-[1.5px] border-ink bg-paper px-3.5 py-2.5 shadow-[-3px_3px_0_var(--site-ink)]">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -548,7 +561,7 @@ export function BallotFormStep({
                 .getElementById("contest-first")
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="min-h-10 cursor-pointer rounded-full border border-[#102448] bg-[#DCE6FF] px-3.5 py-1.5 text-[13px] text-[#102448]"
+            className="min-h-11 cursor-pointer border border-ink bg-rose px-3.5 py-1.5 text-[13px] text-ink"
           >
             主席团 {firstFilled}/{ballot.candidates.length}
           </button>
@@ -559,7 +572,7 @@ export function BallotFormStep({
                 .getElementById("contest-second")
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="min-h-10 cursor-pointer rounded-full border border-[#102448] bg-[#E9F0FF] px-3.5 py-1.5 text-[13px] text-[#102448]"
+            className="min-h-11 cursor-pointer border border-ink bg-rose-soft px-3.5 py-1.5 text-[13px] text-ink"
           >
             常任代表 {secondFilled}/{ballot.secondBallot.candidates.length}
           </button>
@@ -567,7 +580,7 @@ export function BallotFormStep({
         <button
           type="button"
           onClick={onBackToInstructions}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-full border border-[rgba(16,36,72,0.18)] bg-[#F5F7FB] px-3.5 py-1.5 text-[13px] text-[#102448] hover:bg-[#DCE6FF]"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1 border border-ink/18 bg-surface px-3.5 py-1.5 text-[13px] text-ink hover:bg-rose"
         >
           <ChevronLeftIcon className="h-4 w-4" />
           <span>查看投票说明</span>
@@ -580,24 +593,24 @@ export function BallotFormStep({
         data-contest-section=""
         className="card-tactile p-4 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(16,36,72,0.1)] pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4">
           <div>
-            <span className="inline-block rounded-full bg-[#DCE6FF] px-2.5 py-0.5 text-[12px] text-[#102448]">
+            <span className="inline-block bg-rose px-2.5 py-0.5 text-[12px] text-ink">
               第一张选票
             </span>
-            <h2 className="mt-1.5 mb-0 text-[22px] font-normal text-[#102448]">
+            <h2 className="mt-1.5 mb-0 text-[22px] font-normal text-ink">
               {ballot.ballotTitle}
             </h2>
           </div>
-          <div className="rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] px-3.5 py-2 text-right">
-            <div className="text-[12px] text-[#526380]">已填写进度</div>
-            <div className="font-code text-[18px] text-[#102448]">
+          <div className="border border-ink/14 bg-surface px-3.5 py-2 text-right">
+            <div className="text-[12px] text-muted">已填写进度</div>
+            <div className="font-code text-[18px] text-ink">
               {firstFilled} / {ballot.candidates.length}
             </div>
           </div>
         </div>
 
-        <p className="mt-3 mb-4 text-[14px] text-[#526380]">
+        <p className="mt-3 mb-4 text-[14px] text-muted">
           候选人 {ballot.candidates.length} 名，应选 {ballot.maxApprovals}{" "}
           名，含另选人在内同意人数不得超过 {ballot.maxApprovals} 名。
         </p>
@@ -610,26 +623,26 @@ export function BallotFormStep({
               <article
                 key={candidate.id}
                 id={`first-cand-${candidate.id}`}
-                className={`rounded-2xl border-[1.5px] p-4 transition-colors ${
+                className={`border-[1.5px] p-4 transition-colors ${
                   hasError
-                    ? "border-[#D93848] bg-[#FFF1F2]"
+                    ? "border-danger bg-danger-soft"
                     : selected === "agree"
-                      ? "border-[#3152F4] bg-[#E9F0FF]/55"
+                      ? "border-success bg-success-soft"
                       : selected
-                        ? "border-[rgba(16,36,72,0.22)] bg-[#FFFFFF]"
-                        : "border-[rgba(16,36,72,0.14)] bg-[#FFFFFF]"
+                        ? "border-ink/22 bg-paper"
+                        : "border-ink/14 bg-paper"
                 }`}
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-code flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#102448] text-[12px] text-[#FFFFFF]">
+                    <span className="font-code flex h-7 w-7 shrink-0 items-center justify-center bg-ink text-[12px] text-paper">
                       {index + 1}
                     </span>
-                    <h3 className="m-0 text-[18px] font-normal text-[#102448]">
+                    <h3 className="m-0 text-[18px] font-normal text-ink">
                       {candidate.name}
                     </h3>
                     {candidate.note ? (
-                      <span className="rounded-full bg-[#DCE6FF] px-2 py-0.5 text-[12px] text-[#102448]">
+                      <span className="bg-rose px-2 py-0.5 text-[12px] text-ink">
                         {candidate.note}
                       </span>
                     ) : null}
@@ -637,10 +650,10 @@ export function BallotFormStep({
                   <span
                     className={`text-[12px] ${
                       hasError
-                        ? "text-[#D93848]"
+                        ? "text-danger"
                         : selected === "agree"
-                          ? "text-[#3152F4]"
-                          : "text-[#526380]"
+                          ? "text-success"
+                          : "text-muted"
                     }`}
                   >
                     {selected
@@ -666,7 +679,7 @@ export function BallotFormStep({
         {firstCandidateError ? (
           <p
             role="alert"
-            className="mt-3 mb-0 rounded-xl border border-[#D93848]/30 bg-[#FFF1F2] px-3.5 py-2.5 text-[14px] text-[#B91C1C]"
+            className="mt-3 mb-0 border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-[14px] text-danger"
           >
             {firstCandidateError}
           </p>
@@ -675,14 +688,14 @@ export function BallotFormStep({
         {/* First Write-ins */}
         <div
           id="first-writein-section"
-          className="mt-5 rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] p-4"
+          className="mt-5 border border-ink/14 bg-surface p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="m-0 text-[17px] font-normal text-[#102448]">
+              <h3 className="m-0 text-[17px] font-normal text-ink">
                 另选他人
               </h3>
-              <p className="mt-0.5 mb-0 text-[13px] text-[#526380]">
+              <p className="mt-0.5 mb-0 text-[13px] text-muted">
                 每填写一人计为同意 1 人，与候选人同意票合计不超过{" "}
                 {ballot.maxApprovals} 人。
               </p>
@@ -693,9 +706,9 @@ export function BallotFormStep({
                 submitting || firstWriteIns.length >= firstAvailableWriteIns
               }
               onClick={() => handleAddWriteIn("first")}
-              className="pill-tactile flex min-h-11 cursor-pointer items-center gap-1.5 bg-[#FFFFFF] px-4 py-2 text-[14px] text-[#102448] disabled:cursor-not-allowed disabled:opacity-45"
+              className="button-raised flex min-h-11 cursor-pointer items-center gap-1.5 bg-paper px-4 py-2 text-[14px] text-ink disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <PlusIcon className="h-4 w-4 text-[#3152F4]" />
+              <PlusIcon className="h-4 w-4 text-brand" />
               <span>添加</span>
             </button>
           </div>
@@ -704,7 +717,7 @@ export function BallotFormStep({
             <div className="mt-3 space-y-2.5">
               {firstWriteIns.map((row, idx) => (
                 <div key={row.key} className="flex items-center gap-2">
-                  <span className="font-code flex h-11 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DCE6FF] text-[13px] text-[#102448]">
+                  <span className="font-code flex h-11 w-9 shrink-0 items-center justify-center bg-rose text-[13px] text-ink">
                     {idx + 1}
                   </span>
                   <input
@@ -724,7 +737,7 @@ export function BallotFormStep({
                       );
                       setFirstWriteinError("");
                     }}
-                    className="h-11 min-w-0 flex-1 rounded-xl border-[1.5px] border-[#102448]/30 bg-[#FFFFFF] px-3.5 text-[15px] text-[#102448] focus:border-[#3152F4] focus:outline-none"
+                    className="h-11 min-w-0 flex-1 border-[1.5px] border-ink/30 bg-paper px-3.5 text-[15px] text-ink focus:border-brand focus:outline-none"
                   />
                   <button
                     type="button"
@@ -735,7 +748,7 @@ export function BallotFormStep({
                       );
                       setFirstWriteinError("");
                     }}
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[rgba(16,36,72,0.2)] bg-[#FFFFFF] text-[#526380] hover:border-[#D93848] hover:text-[#D93848]"
+                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-ink/20 bg-paper text-muted hover:border-danger hover:text-danger"
                   >
                     <CloseIcon className="h-4 w-4" />
                   </button>
@@ -747,7 +760,7 @@ export function BallotFormStep({
           {firstWriteinError ? (
             <p
               role="alert"
-              className="mt-3 mb-0 rounded-xl border border-[#D93848]/30 bg-[#FFF1F2] px-3.5 py-2 text-[13px] text-[#B91C1C]"
+              className="mt-3 mb-0 border border-danger/30 bg-danger-soft px-3.5 py-2 text-[13px] text-danger"
             >
               {firstWriteinError}
             </p>
@@ -761,24 +774,24 @@ export function BallotFormStep({
         data-contest-section=""
         className="card-tactile mt-6 p-4 sm:p-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(16,36,72,0.1)] pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4">
           <div>
-            <span className="inline-block rounded-full bg-[#E9F0FF] px-2.5 py-0.5 text-[12px] text-[#102448]">
+            <span className="inline-block bg-rose-soft px-2.5 py-0.5 text-[12px] text-ink">
               第二张选票
             </span>
-            <h2 className="mt-1.5 mb-0 text-[22px] font-normal text-[#102448]">
+            <h2 className="mt-1.5 mb-0 text-[22px] font-normal text-ink">
               {ballot.secondBallot.ballotTitle}
             </h2>
           </div>
-          <div className="rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] px-3.5 py-2 text-right">
-            <div className="text-[12px] text-[#526380]">已填写进度</div>
-            <div className="font-code text-[18px] text-[#102448]">
+          <div className="border border-ink/14 bg-surface px-3.5 py-2 text-right">
+            <div className="text-[12px] text-muted">已填写进度</div>
+            <div className="font-code text-[18px] text-ink">
               {secondFilled} / {ballot.secondBallot.candidates.length}
             </div>
           </div>
         </div>
 
-        <p className="mt-3 mb-4 text-[14px] text-[#526380]">
+        <p className="mt-3 mb-4 text-[14px] text-muted">
           应选 {ballot.secondBallot.maxApprovals} 名，每个选举单位最多同意{" "}
           {ballot.secondBallot.maxPerGroup} 名，可另选他人。
         </p>
@@ -788,20 +801,24 @@ export function BallotFormStep({
             const unitAgrees = group.items.filter(
               ({ candidate }) => secondChoices[candidate.id] === "agree",
             ).length;
+            const hasReachedUnitLimit =
+              ballot.secondBallot.maxPerGroup > 0 &&
+              unitAgrees >= ballot.secondBallot.maxPerGroup;
+            const unitLimitDescriptionId = `second-unit-limit-${group.items[0].candidate.id}`;
             return (
               <div
                 key={group.groupName}
-                className="rounded-2xl border border-[rgba(16,36,72,0.12)] bg-[#F5F7FB]/80 p-3.5 sm:p-4"
+                className="border border-ink/12 bg-surface/80 p-3.5 sm:p-4"
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[16px] text-[#102448]">
+                  <span className="text-[16px] text-ink">
                     {group.groupName}
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] transition-colors ${
-                      unitAgrees >= ballot.secondBallot.maxPerGroup
-                        ? "bg-[#3152F4] text-[#FFFFFF]"
-                        : "bg-[#DCE6FF] text-[#102448]"
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] transition-colors ${
+                      hasReachedUnitLimit
+                        ? "bg-brand text-paper"
+                        : "bg-rose text-ink"
                     }`}
                   >
                     <UnitProgressRing
@@ -814,6 +831,16 @@ export function BallotFormStep({
                   </span>
                 </div>
 
+                {hasReachedUnitLimit ? (
+                  <p
+                    id={unitLimitDescriptionId}
+                    role="status"
+                    className="mb-3 border border-brand/20 bg-rose-soft px-3 py-2 text-[12px] text-ink"
+                  >
+                    本单位同意名额已用满，调整已同意候选人的选择后，可为其他候选人选择同意。
+                  </p>
+                ) : null}
+
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   {group.items.map(({ candidate, index }) => {
                     const selected = secondChoices[candidate.id];
@@ -822,30 +849,30 @@ export function BallotFormStep({
                       <article
                         key={candidate.id}
                         id={`second-cand-${candidate.id}`}
-                        className={`rounded-2xl border-[1.5px] p-3.5 transition-colors ${
+                        className={`border-[1.5px] p-3.5 transition-colors ${
                           hasError
-                            ? "border-[#D93848] bg-[#FFF1F2]"
+                            ? "border-danger bg-danger-soft"
                             : selected === "agree"
-                              ? "border-[#3152F4] bg-[#FFFFFF]"
-                              : "border-[rgba(16,36,72,0.14)] bg-[#FFFFFF]"
+                              ? "border-success bg-success-soft"
+                              : "border-ink/14 bg-paper"
                         }`}
                       >
                         <div className="mb-2.5 flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-code flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#102448] text-[11px] text-[#FFFFFF]">
+                            <span className="font-code flex h-6 w-6 shrink-0 items-center justify-center bg-ink text-[11px] text-paper">
                               {index + 1}
                             </span>
-                            <h3 className="m-0 text-[17px] font-normal text-[#102448]">
+                            <h3 className="m-0 text-[17px] font-normal text-ink">
                               {candidate.name}
                             </h3>
                           </div>
                           <span
                             className={`text-[12px] ${
                               hasError
-                                ? "text-[#D93848]"
+                                ? "text-danger"
                                 : selected === "agree"
-                                  ? "text-[#3152F4]"
-                                  : "text-[#526380]"
+                                  ? "text-success"
+                                  : "text-muted"
                             }`}
                           >
                             {selected
@@ -860,6 +887,10 @@ export function BallotFormStep({
                           candidateName={candidate.name}
                           selected={selected}
                           disabled={submitting}
+                          agreementLocked={
+                            hasReachedUnitLimit && selected !== "agree"
+                          }
+                          agreementLockDescriptionId={unitLimitDescriptionId}
                           onSelect={(choice, buttonEl) =>
                             handleSelectSecond(candidate, choice, buttonEl)
                           }
@@ -876,7 +907,7 @@ export function BallotFormStep({
         {secondCandidateError ? (
           <p
             role="alert"
-            className="mt-3 mb-0 rounded-xl border border-[#D93848]/30 bg-[#FFF1F2] px-3.5 py-2.5 text-[14px] text-[#B91C1C]"
+            className="mt-3 mb-0 border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-[14px] text-danger"
           >
             {secondCandidateError}
           </p>
@@ -885,14 +916,14 @@ export function BallotFormStep({
         {/* Second Write-ins */}
         <div
           id="second-writein-section"
-          className="mt-5 rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] p-4"
+          className="mt-5 border border-ink/14 bg-surface p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="m-0 text-[17px] font-normal text-[#102448]">
+              <h3 className="m-0 text-[17px] font-normal text-ink">
                 另选他人
               </h3>
-              <p className="mt-0.5 mb-0 text-[13px] text-[#526380]">
+              <p className="mt-0.5 mb-0 text-[13px] text-muted">
                 每填写一人计为同意 1 人，与同意人数合计不超过{" "}
                 {ballot.secondBallot.maxApprovals} 人。
               </p>
@@ -903,9 +934,9 @@ export function BallotFormStep({
                 submitting || secondWriteIns.length >= secondAvailableWriteIns
               }
               onClick={() => handleAddWriteIn("second")}
-              className="pill-tactile flex min-h-11 cursor-pointer items-center gap-1.5 bg-[#FFFFFF] px-4 py-2 text-[14px] text-[#102448] disabled:cursor-not-allowed disabled:opacity-45"
+              className="button-raised flex min-h-11 cursor-pointer items-center gap-1.5 bg-paper px-4 py-2 text-[14px] text-ink disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <PlusIcon className="h-4 w-4 text-[#3152F4]" />
+              <PlusIcon className="h-4 w-4 text-brand" />
               <span>添加</span>
             </button>
           </div>
@@ -914,7 +945,7 @@ export function BallotFormStep({
             <div className="mt-3 space-y-2.5">
               {secondWriteIns.map((row, idx) => (
                 <div key={row.key} className="flex items-center gap-2">
-                  <span className="font-code flex h-11 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DCE6FF] text-[13px] text-[#102448]">
+                  <span className="font-code flex h-11 w-9 shrink-0 items-center justify-center bg-rose text-[13px] text-ink">
                     {idx + 1}
                   </span>
                   <input
@@ -934,7 +965,7 @@ export function BallotFormStep({
                       );
                       setSecondWriteinError("");
                     }}
-                    className="h-11 min-w-0 flex-1 rounded-xl border-[1.5px] border-[#102448]/30 bg-[#FFFFFF] px-3.5 text-[15px] text-[#102448] focus:border-[#3152F4] focus:outline-none"
+                    className="h-11 min-w-0 flex-1 border-[1.5px] border-ink/30 bg-paper px-3.5 text-[15px] text-ink focus:border-brand focus:outline-none"
                   />
                   <button
                     type="button"
@@ -945,7 +976,7 @@ export function BallotFormStep({
                       );
                       setSecondWriteinError("");
                     }}
-                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[rgba(16,36,72,0.2)] bg-[#FFFFFF] text-[#526380] hover:border-[#D93848] hover:text-[#D93848]"
+                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center border border-ink/20 bg-paper text-muted hover:border-danger hover:text-danger"
                   >
                     <CloseIcon className="h-4 w-4" />
                   </button>
@@ -957,7 +988,7 @@ export function BallotFormStep({
           {secondWriteinError ? (
             <p
               role="alert"
-              className="mt-3 mb-0 rounded-xl border border-[#D93848]/30 bg-[#FFF1F2] px-3.5 py-2 text-[13px] text-[#B91C1C]"
+              className="mt-3 mb-0 border border-danger/30 bg-danger-soft px-3.5 py-2 text-[13px] text-danger"
             >
               {secondWriteinError}
             </p>
@@ -966,14 +997,14 @@ export function BallotFormStep({
       </section>
 
       {/* Sticky Bottom Submit Dock */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t-[1.5px] border-[#102448] bg-[#FFFFFF]/96 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t-[1.5px] border-ink bg-paper/96 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md">
         <div className="mx-auto flex max-w-[880px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
             <div>
               <div className="flex items-baseline justify-between gap-2 text-[13px]">
-                <span className="text-[#526380]">主席团已同意</span>
-                <span className="font-code text-[#102448]">
-                  <strong className="font-normal text-[#3152F4]">
+                <span className="text-muted">主席团已同意</span>
+                <span className="font-code text-ink">
+                  <strong className="font-normal text-brand">
                     {firstTotalAgrees}
                   </strong>
                   /{ballot.maxApprovals}
@@ -986,9 +1017,9 @@ export function BallotFormStep({
 
             <div>
               <div className="flex items-baseline justify-between gap-2 text-[13px]">
-                <span className="text-[#526380]">常任代表已同意</span>
-                <span className="font-code text-[#102448]">
-                  <strong className="font-normal text-[#3152F4]">
+                <span className="text-muted">常任代表已同意</span>
+                <span className="font-code text-ink">
+                  <strong className="font-normal text-brand">
                     {secondTotalAgrees}
                   </strong>
                   /{ballot.secondBallot.maxApprovals}
@@ -1005,14 +1036,14 @@ export function BallotFormStep({
 
           <div className="flex items-center gap-2.5">
             {allCandidatesFilled ? (
-              <span className="hidden rounded-full bg-[#DCFCE7] px-3 py-1 text-[12px] text-[#15803D] md:inline-block">
+              <span className="hidden bg-success-soft px-3 py-1 text-[12px] text-success md:inline-block">
                 已全部填写，可提交
               </span>
             ) : null}
             <button
               type="submit"
               disabled={submitting}
-              className="pill-tactile--blue-shadow flex min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2 bg-[#102448] px-7 py-3 text-[16px] text-[#FFFFFF] sm:w-auto disabled:opacity-60"
+              className="button-raised--primary flex min-h-12 w-full shrink-0 cursor-pointer items-center justify-center gap-2 px-7 py-3 text-[16px] sm:w-auto disabled:opacity-60"
             >
               <span>提交选票</span>
               <ArrowRightIcon className="h-4 w-4" />

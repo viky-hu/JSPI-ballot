@@ -29,22 +29,22 @@ function ContestConfirmBlock({
   summary: ValidatedContestSummary;
 }) {
   return (
-    <div className="rounded-2xl border border-[rgba(16,36,72,0.14)] bg-[#F5F7FB] p-4">
-      <div className="text-[15px] text-[#102448]">{title}</div>
+    <div className="border border-ink/14 bg-surface p-4">
+      <div className="text-[15px] text-ink">{title}</div>
       <dl className="mt-2.5 mb-0 space-y-1.5 text-[14px]">
         <div className="flex items-center justify-between gap-2">
-          <dt className="text-[#526380]">同意</dt>
-          <dd className="m-0 text-[#3152F4]">{summary.agreeNames.length} 人</dd>
+          <dt className="text-muted">同意</dt>
+          <dd className="m-0 text-brand">{summary.agreeNames.length} 人</dd>
         </div>
-        <div className="flex flex-col gap-1 border-t border-[rgba(16,36,72,0.08)] pt-1.5">
-          <dt className="text-[#526380]">同意名单</dt>
-          <dd className="m-0 leading-relaxed text-[#102448]">
+        <div className="flex flex-col gap-1 border-t border-ink/8 pt-1.5">
+          <dt className="text-muted">同意名单</dt>
+          <dd className="m-0 leading-relaxed text-ink">
             {summary.agreeNames.length ? summary.agreeNames.join("、") : "无"}
           </dd>
         </div>
-        <div className="flex items-center justify-between gap-2 border-t border-[rgba(16,36,72,0.08)] pt-1.5">
-          <dt className="text-[#526380]">不同意 / 弃权</dt>
-          <dd className="m-0 text-[#102448]">
+        <div className="flex items-center justify-between gap-2 border-t border-ink/8 pt-1.5">
+          <dt className="text-muted">不同意 / 弃权</dt>
+          <dd className="m-0 text-ink">
             {summary.disagreeCount} 人 / {summary.abstainCount} 人
           </dd>
         </div>
@@ -85,7 +85,7 @@ export function ConfirmBallotModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-ballot-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1933]/60 px-4 py-6 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 px-4 py-6 backdrop-blur-xs"
       onClick={(event) => {
         if (!submitting && event.target === event.currentTarget) onCancel();
       }}
@@ -102,11 +102,11 @@ export function ConfirmBallotModal({
           <div>
             <h2
               id="confirm-ballot-title"
-              className="m-0 text-[21px] leading-tight font-normal text-[#102448]"
+              className="m-0 text-[21px] leading-tight font-normal text-ink"
             >
               确认提交选票？
             </h2>
-            <p className="mt-0.5 mb-0 text-[13px] text-[#526380]">
+            <p className="mt-0.5 mb-0 text-[13px] text-muted">
               提交后不可修改，一次性投票码将立即失效。
             </p>
           </div>
@@ -122,7 +122,7 @@ export function ConfirmBallotModal({
             type="button"
             disabled={submitting}
             onClick={onCancel}
-            className="pill-tactile min-h-12 cursor-pointer bg-[#FFFFFF] px-5 py-2.5 text-[15px] text-[#102448] disabled:opacity-60"
+            className="button-raised min-h-12 cursor-pointer bg-paper px-5 py-2.5 text-[15px] text-ink disabled:opacity-60"
           >
             返回检查
           </button>
@@ -130,7 +130,7 @@ export function ConfirmBallotModal({
             type="button"
             disabled={submitting}
             onClick={onConfirm}
-            className="pill-tactile--blue-shadow min-h-12 cursor-pointer bg-[#102448] px-6 py-2.5 text-[15px] text-[#FFFFFF] disabled:opacity-60"
+            className="button-raised--primary min-h-12 cursor-pointer px-6 py-2.5 text-[15px] disabled:opacity-60"
           >
             {submitting ? "正在提交…" : "确认提交"}
           </button>

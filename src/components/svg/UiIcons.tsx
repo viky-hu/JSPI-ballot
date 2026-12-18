@@ -159,7 +159,7 @@ export function DevicesIcon({ className }: { className?: string }) {
     >
       <rect x="2.5" y="4" width="11" height="8.5" rx="1.5" stroke="currentColor" strokeWidth="1.7" />
       <path d="M5.5 15.5H10.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <rect x="12.5" y="8" width="5" height="8.5" rx="1.2" fill="#F5F7FB" stroke="currentColor" strokeWidth="1.7" />
+      <rect x="12.5" y="8" width="5" height="8.5" rx="1.2" fill="var(--site-surface)" stroke="currentColor" strokeWidth="1.7" />
     </svg>
   );
 }
@@ -396,7 +396,7 @@ export function PrinterIcon({ className }: { className?: string }) {
         width="10"
         height="6"
         rx="1"
-        fill="#FFFFFF"
+        fill="var(--site-paper)"
         stroke="currentColor"
         strokeWidth="1.9"
       />

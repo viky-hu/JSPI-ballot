@@ -2,7 +2,7 @@
 
 ## 1. 项目定位与技术基线
 - **系统名称**：`苏警众选`（江苏警官学院学生自制校园通用投票系统，面向学生代表大会、十佳评选、社团议事、活动投票等全场景）。
-- **核心技术栈**：Next.js 16 (App Router)、React 19、TypeScript (`strict: true`)、Tailwind CSS v4 (`@tailwindcss/postcss`)、GSAP 3.15+、`@gsap/react`、`cn-fontsource-ding-talk-jin-bu-ti-regular`（钉钉进步体本地字体包）。
+- **核心技术栈**：Next.js 16 (App Router)、React 19、TypeScript (`strict: true`)、Tailwind CSS v4 (`@tailwindcss/postcss`)、GSAP 3.15+、`@gsap/react`、`@fontsource-variable/noto-serif-sc`（思源宋体本地可变字体包）。
 - **原始参考资产保护**：根目录下的录屏文件 `屏幕录制 2026-12-17 165605.mp4` 为用户提供的参考录屏，禁止修改或删除。
 
 ## 2. 移动端与桌面端双端通用硬性约束（所有现有与后续模块必须遵守）
@@ -30,12 +30,13 @@
 
 ## 4. 品牌、配色、字体与全中文规则
 - **统一配置源**：品牌名、导航项、按钮文案与色板集中定义在 `src/config/site.ts`，禁止在多处组件硬编码散落文案，方便通用复用与一键调整。
-- **视觉配色（CSY 白蓝 + 警校藏蓝）**：
-  - 警务藏蓝：`#102448`（开场幕布与主墨色）
-  - CSY 净白底色：`#F5F7FB` / 纯白卡片：`#FFFFFF`
-  - CSY 亮蓝主强调：`#3152F4` / 辅助钴蓝：`#2764B5`
-  - 冰蓝浅底点缀：`#DCE6FF` / `#E9F0FF`
-- **字体规范**：全局通过 `cn-fontsource-ding-talk-jin-bu-ti-regular/font.css` 本地加载 **钉钉进步体 (`DingTalk JinBuTi`)**，辅以 `"PingFang SC"`, `"Microsoft YaHei"`, `system-ui`, `sans-serif` 回退，禁止引入阻塞首屏的外部在线字体。
+- **视觉配色（旧版会议红 + 暖白）**：
+  - 品牌强调红：`#B83C31`，笑脸与开场幕布：`#9D1D23`，主按钮：`#A6262B`，悬停：`#760E17`，立体投影：`#4C1117`
+  - 暖白底色：`#F8F7F5`，纯白卡片：`#FFFFFF`，主文字：`#2C2928`，次要文字：`#625C58`
+  - 会场大屏用暖炭灰 `#2C2221`，浅金 `#F7EAC0` 仅用于大屏徽标边缘和会务细线。
+  - 选票按绿、警示红、灰区分同意、不同意和弃权，并保留文字与图标。
+- **组件形状**：按钮、卡片、弹窗、输入框、徽标外框及其立体投影统一用直角矩形。状态圆点、进度环和品牌字形保留自身轮廓。
+- **字体规范**：全局通过 `@fontsource-variable/noto-serif-sc/index.css` 本地加载 **思源宋体 (`Noto Serif SC Variable`)**，辅以 `"Source Han Serif SC"`, `"Songti SC"`, `"STSong"`, `"SimSun"`, `serif` 回退。正文基准字重 450，标题与强调 700，按钮、表头与小标题 600，输入控件 500；票码和对齐数字沿用等宽字体。禁止引入阻塞首屏的外部在线字体。
 - **语言约束**：开场动画使用 `BALLOT` 字母组合（其中第 2 位 `A` 为笑脸吉祥物）；**幕布向上擦除揭示出的主页面及后续所有功能页面，可见 UI 文案必须为 100% 中文**，不得夹杂英文标签或英文徽章。
 
 ## 5. 后续功能扩展边界

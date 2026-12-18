@@ -18,9 +18,9 @@ export function BlueprintOrbitBgSvg({
       >
         <defs>
           <linearGradient id="screen-field-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#091529" />
-            <stop offset="0.55" stopColor="#102448" />
-            <stop offset="1" stopColor="#0B1B38" />
+            <stop offset="0" stopColor="var(--site-screen-base)" />
+            <stop offset="0.55" stopColor="var(--site-screen-raised)" />
+            <stop offset="1" stopColor="var(--site-screen-base)" />
           </linearGradient>
           <pattern
             id="screen-blueprint-grid"
@@ -31,7 +31,7 @@ export function BlueprintOrbitBgSvg({
             <path
               d="M 120 0 H 0 V 120"
               fill="none"
-              stroke="rgba(220,230,255,0.055)"
+              stroke="color-mix(in srgb, var(--site-on-dark) 5.5%, transparent)"
               strokeWidth="1"
             />
           </pattern>
@@ -41,7 +41,7 @@ export function BlueprintOrbitBgSvg({
             height="30"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="2" cy="2" r="1.15" fill="rgba(220,230,255,0.2)" />
+            <circle cx="2" cy="2" r="1.15" fill="color-mix(in srgb, var(--site-on-dark) 20%, transparent)" />
           </pattern>
         </defs>
         <rect width="1440" height="900" fill="url(#screen-field-grad)" />
@@ -54,29 +54,28 @@ export function BlueprintOrbitBgSvg({
             y="26"
             width="1388"
             height="848"
-            rx="28"
             fill="none"
-            stroke="rgba(220,230,255,0.13)"
+            stroke="color-mix(in srgb, var(--site-on-dark) 13%, transparent)"
             strokeWidth="1.4"
           />
           <path
             d="M 26 78 V 26 H 78 M 1362 26 H 1414 V 78 M 26 822 V 874 H 78 M 1362 874 H 1414 V 822"
             fill="none"
-            stroke="rgba(147,197,253,0.6)"
+            stroke="color-mix(in srgb, var(--site-on-dark) 60%, transparent)"
             strokeWidth="2.4"
             strokeLinecap="round"
           />
           <path
             d="M 1386 420 H 1418 M 1402 404 V 436 M 22 420 H 54 M 38 404 V 436"
             fill="none"
-            stroke="rgba(147,197,253,0.38)"
+            stroke="color-mix(in srgb, var(--site-on-dark) 38%, transparent)"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
           <path
             d="M 1120 42 V 28 M 1144 42 V 28 M 1168 42 V 28 M 1192 42 V 34"
             fill="none"
-            stroke="rgba(220,230,255,0.28)"
+            stroke="color-mix(in srgb, var(--site-on-dark) 28%, transparent)"
             strokeWidth="1.6"
             strokeLinecap="round"
           />
@@ -85,8 +84,8 @@ export function BlueprintOrbitBgSvg({
     );
   }
 
-  const dotFill = "rgba(16, 36, 72, 0.14)";
-  const lineStroke = "rgba(49, 82, 244, 0.1)";
+  const dotFill = "color-mix(in srgb, var(--site-ink) 14%, transparent)";
+  const lineStroke = "color-mix(in srgb, var(--site-brand) 10%, transparent)";
   const patternId = "orbit-dots-light";
 
   return (
@@ -171,7 +170,7 @@ export function BallotBoxHeroSvg({
         cx="90"
         cy="76"
         r="62"
-        stroke="#DCE6FF"
+        stroke="var(--site-rose)"
         strokeWidth="2"
         strokeDasharray="6 6"
       />
@@ -181,7 +180,7 @@ export function BallotBoxHeroSvg({
         <path
           data-spark=""
           d="M 32 34 L 22 24 Z"
-          stroke="#3152F4"
+          stroke="var(--site-brand)"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray="18"
@@ -190,7 +189,7 @@ export function BallotBoxHeroSvg({
         <path
           data-spark=""
           d="M 148 34 L 158 24 Z"
-          stroke="#3152F4"
+          stroke="var(--site-brand)"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray="18"
@@ -199,7 +198,7 @@ export function BallotBoxHeroSvg({
         <path
           data-spark=""
           d="M 24 66 L 12 66 Z"
-          stroke="#2764B5"
+          stroke="var(--site-primary)"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray="14"
@@ -208,7 +207,7 @@ export function BallotBoxHeroSvg({
         <path
           data-spark=""
           d="M 156 66 L 168 66 Z"
-          stroke="#2764B5"
+          stroke="var(--site-primary)"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray="14"
@@ -229,21 +228,20 @@ export function BallotBoxHeroSvg({
           y="16"
           width="60"
           height="52"
-          rx="8"
-          fill="#FFFFFF"
-          stroke="#102448"
+          fill="var(--site-paper)"
+          stroke="var(--site-ink)"
           strokeWidth="2.5"
         />
         <path
           d="M 72 30 H 108 M 72 40 H 98"
-          stroke="#DCE6FF"
+          stroke="var(--site-rose)"
           strokeWidth="3.5"
           strokeLinecap="round"
         />
-        <circle cx="80" cy="52" r="5" fill="#3152F4" />
+        <circle cx="80" cy="52" r="5" fill="var(--site-brand)" />
         <path
           d="M 77.5 52 L 79.3 53.8 L 83 50.2"
-          stroke="#FFFFFF"
+          stroke="var(--site-paper)"
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -251,17 +249,23 @@ export function BallotBoxHeroSvg({
       </g>
 
       {/* Ballot box body */}
-      <path
-        d="M 32 68 C 32 62.477 36.477 58 42 58 H 138 C 143.523 58 148 62.477 148 68 V 122 C 148 128.627 142.627 134 136 134 H 44 C 37.373 134 32 128.627 32 122 V 68 Z"
-        fill="#FFFFFF"
-        stroke="#102448"
+      <rect
+        x="32"
+        y="58"
+        width="116"
+        height="76"
+        fill="var(--site-paper)"
+        stroke="var(--site-ink)"
         strokeWidth="3"
       />
-      {/* Top blue fascia */}
-      <path
-        d="M 32 68 C 32 62.477 36.477 58 42 58 H 138 C 143.523 58 148 62.477 148 68 V 78 H 32 V 68 Z"
-        fill="#DCE6FF"
-        stroke="#102448"
+      {/* Top fascia */}
+      <rect
+        x="32"
+        y="58"
+        width="116"
+        height="20"
+        fill="var(--site-rose)"
+        stroke="var(--site-ink)"
         strokeWidth="3"
       />
       {/* Ballot slot */}
@@ -271,21 +275,20 @@ export function BallotBoxHeroSvg({
         y="65"
         width="76"
         height="7"
-        rx="3.5"
-        fill="#102448"
+        fill="var(--site-primary)"
       />
 
       {/* Mascot crest on box front */}
       <path
-        fill="#102448"
+        fill="var(--site-ink)"
         d="M 72 106 A 18 18 0 0 1 108 106 L 108 133 L 94 133 L 94 118 A 4 4 0 0 0 86 118 L 86 133 L 72 133 Z"
       />
       <g data-track-eyes="">
-        <circle cx="83" cy="103" r="2.5" fill="#F5F7FB" />
-        <circle cx="97" cy="103" r="2.5" fill="#F5F7FB" />
+        <circle cx="83" cy="103" r="2.5" fill="var(--site-surface)" />
+        <circle cx="97" cy="103" r="2.5" fill="var(--site-surface)" />
       </g>
       <path
-        fill="#F5F7FB"
+        fill="var(--site-surface)"
         d="M 86.5 109.5 L 93.5 109.5 A 3.5 3.5 0 0 1 86.5 109.5 Z"
       />
     </svg>
@@ -308,43 +311,40 @@ export function OfficialSealStampSvg({
       className={className}
       aria-hidden="true"
     >
-      <g
-        data-seal-ring=""
-        style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-      >
-        <circle
-          cx="56"
-          cy="56"
-          r="50"
-          fill="#E9F0FF"
-          stroke="#102448"
-          strokeWidth="2.4"
-        />
-        <circle
-          cx="56"
-          cy="56"
-          r="43"
-          stroke="#3152F4"
-          strokeWidth="2"
-          strokeDasharray="5 4"
-        />
-      </g>
-      <circle cx="56" cy="46" r="18" fill="#3152F4" />
+      <rect
+        x="6"
+        y="6"
+        width="100"
+        height="100"
+        fill="var(--site-rose-soft)"
+        stroke="var(--site-ink)"
+        strokeWidth="2.4"
+      />
+      <rect
+        x="13"
+        y="13"
+        width="86"
+        height="86"
+        stroke="var(--site-brand)"
+        strokeWidth="2"
+        strokeDasharray="5 4"
+      />
+      <circle cx="56" cy="46" r="18" fill="var(--site-brand)" />
       <path
         d="M 48 46.5 L 53.5 52 L 64.5 40.5"
-        stroke="#FFFFFF"
+        stroke="var(--site-paper)"
         strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <rect x="24" y="69" width="64" height="20" rx="10" fill="#102448" />
+      <rect x="24" y="69" width="64" height="20" fill="var(--site-ink)" />
       <text
         x="56"
         y="83"
         textAnchor="middle"
-        fill="#FFFFFF"
+        fill="var(--site-paper)"
         fontSize="11"
-        fontWeight="400"
+        fontWeight="600"
       >
         {label}
       </text>
@@ -374,15 +374,14 @@ export function AnimatedStepRailSvg({
           className="pointer-events-none absolute top-3.5 right-6 left-6 h-2 w-[calc(100%-3rem)]"
           aria-hidden="true"
         >
-          <rect x="0" y="3" width="360" height="6" rx="3" fill="#DCE6FF" />
+          <rect x="0" y="3" width="360" height="6" fill="var(--site-rose)" />
           <rect
             data-step-progress=""
             x="0"
             y="3"
             width="360"
             height="6"
-            rx="3"
-            fill="#3152F4"
+            fill="var(--site-brand)"
             style={{
               transformOrigin: "0% 50%",
               transform: `scaleX(${ratio})`,
@@ -400,19 +399,19 @@ export function AnimatedStepRailSvg({
               className="relative z-10 flex flex-col items-center gap-1"
             >
               <span
-                className={`font-code flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] text-[12px] transition-colors ${
+                className={`font-code flex h-7 w-7 items-center justify-center border-[1.5px] text-[12px] transition-colors ${
                   isCurrent
-                    ? "border-[#102448] bg-[#3152F4] text-[#FFFFFF] shadow-[-2px_2px_0_#102448]"
+                    ? "border-ink bg-brand text-paper shadow-[-2px_2px_0_var(--site-ink)]"
                     : isDone
-                      ? "border-[#102448] bg-[#DCE6FF] text-[#102448]"
-                      : "border-[rgba(16,36,72,0.2)] bg-[#FFFFFF] text-[#526380]"
+                      ? "border-ink bg-rose text-ink"
+                      : "border-ink/20 bg-paper text-muted"
                 }`}
               >
                 {isDone ? "✓" : idx + 1}
               </span>
               <span
                 className={`text-[11px] whitespace-nowrap ${
-                  isCurrent ? "text-[#102448]" : "text-[#526380]"
+                  isCurrent ? "text-ink" : "text-muted"
                 }`}
               >
                 {label}
@@ -438,28 +437,24 @@ export function QrScannerFrameSvg({ className }: { className?: string }) {
       {/* 4 Architectural Corner Brackets */}
       <g data-qr-corner="">
         <path
-          d="M 10 42 V 16 C 10 12.686 12.686 10 16 10 H 42"
-          stroke="#3152F4"
+          d="M 10 42 V 10 H 42"
+          stroke="var(--site-brand)"
           strokeWidth="4"
-          strokeLinecap="round"
         />
         <path
-          d="M 218 10 H 244 C 247.314 10 250 12.686 250 16 V 42"
-          stroke="#3152F4"
+          d="M 218 10 H 250 V 42"
+          stroke="var(--site-brand)"
           strokeWidth="4"
-          strokeLinecap="round"
         />
         <path
-          d="M 10 218 V 244 C 10 247.314 12.686 250 16 250 H 42"
-          stroke="#3152F4"
+          d="M 10 218 V 250 H 42"
+          stroke="var(--site-brand)"
           strokeWidth="4"
-          strokeLinecap="round"
         />
         <path
-          d="M 218 250 H 244 C 247.314 250 250 247.314 250 244 V 218"
-          stroke="#3152F4"
+          d="M 218 250 H 250 V 218"
+          stroke="var(--site-brand)"
           strokeWidth="4"
-          strokeLinecap="round"
         />
       </g>
       {/* Smooth GPU scanline */}
@@ -469,8 +464,7 @@ export function QrScannerFrameSvg({ className }: { className?: string }) {
         y="24"
         width="224"
         height="3"
-        rx="1.5"
-        fill="#3152F4"
+        fill="var(--site-brand)"
         fillOpacity="0.45"
       />
     </svg>
@@ -510,7 +504,7 @@ export function ProgressGaugeSvg({
               y1={y1.toFixed(2)}
               x2={x2.toFixed(2)}
               y2={y2.toFixed(2)}
-              stroke="#DCE6FF"
+              stroke="var(--site-rose)"
               strokeWidth={idx % 6 === 0 ? "2" : "1.2"}
               strokeLinecap="round"
             />
@@ -523,7 +517,7 @@ export function ProgressGaugeSvg({
             cy="48"
             r={radius}
             fill="none"
-            stroke="#DCE6FF"
+            stroke="var(--site-rose)"
             strokeWidth="8"
           />
           <circle
@@ -532,7 +526,7 @@ export function ProgressGaugeSvg({
             cy="48"
             r={radius}
             fill="none"
-            stroke="#3152F4"
+            stroke="var(--site-brand)"
             strokeWidth="8"
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -541,7 +535,7 @@ export function ProgressGaugeSvg({
           />
         </g>
       </svg>
-      <span className="font-code absolute text-[16px] text-[#102448]">
+      <span className="font-code absolute text-[16px] text-ink">
         {clamped}%
       </span>
     </div>
@@ -549,9 +543,7 @@ export function ProgressGaugeSvg({
 }
 
 /**
- * Ceremony emblem: rounded-rectangle CSY plaque carrying mascot "A".
- * Deliberately has NO circular rings — the mascot's two legs stay fully intact
- * inside an ice-blue inner tile with clear bottom margin.
+ * Ceremony emblem with the full mascot inside the square plaque.
  */
 export function CeremonyEmblemSvg({ className }: { className?: string }) {
   return (
@@ -563,70 +555,53 @@ export function CeremonyEmblemSvg({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Hard CSY-blue offset shadow */}
-      <rect x="8" y="22" width="172" height="166" rx="38" fill="#3152F4" />
-      {/* White rounded-rect plaque */}
+      {/* Offset shadow */}
+      <rect x="8" y="22" width="168" height="168" fill="var(--site-brand)" />
       <rect
         x="20"
         y="8"
         width="168"
         height="168"
-        rx="38"
-        fill="#FFFFFF"
-        stroke="#102448"
+        fill="var(--site-paper)"
+        stroke="var(--site-ink)"
         strokeWidth="4"
       />
-      {/* Inner ice-blue tile */}
+      {/* Inner tile */}
       <rect
         x="38"
         y="26"
         width="132"
         height="132"
-        rx="26"
-        fill="#E9F0FF"
-        stroke="#102448"
+        fill="var(--site-rose-soft)"
+        stroke="var(--site-ink)"
         strokeOpacity="0.14"
         strokeWidth="2"
       />
       {/* Mascot A fully contained (legs end at y≈125, tile ends at y=158) */}
       <g transform="translate(69.6 42) scale(0.86)">
         <path
-          fill="#102448"
+          fill="var(--site-primary)"
           d="M 4 38 A 36 36 0 0 1 76 38 L 76 96 L 45 96 L 45 66 A 5 5 0 0 0 35 66 L 35 96 L 4 96 Z"
         />
         <g data-mascot-eyes="">
-          <circle
-            data-mascot-eye=""
-            cx="28"
-            cy="34"
-            r="4.8"
-            fill="#E9F0FF"
-            style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-          />
-          <circle
-            data-mascot-eye=""
-            cx="52"
-            cy="34"
-            r="4.8"
-            fill="#E9F0FF"
-            style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-          />
+          <circle cx="28" cy="34" r="4.8" fill="var(--site-rose-soft)" />
+          <circle cx="52" cy="34" r="4.8" fill="var(--site-rose-soft)" />
         </g>
         <path
-          fill="#E9F0FF"
+          fill="var(--site-rose-soft)"
           d="M 34 45 L 46 45 A 6 6 0 0 1 34 45 Z"
         />
       </g>
       {/* Grounding baseline */}
       <path
         d="M 72 142 H 136"
-        stroke="#102448"
+        stroke="var(--site-ink)"
         strokeOpacity="0.22"
         strokeWidth="2"
         strokeLinecap="round"
         strokeDasharray="2 7"
       />
-      <rect x="94" y="139" width="20" height="6" rx="3" fill="#3152F4" />
+      <rect x="94" y="139" width="20" height="6" fill="var(--site-brand)" />
     </svg>
   );
 }
@@ -641,8 +616,7 @@ export function PanelCornerMarksSvg({
   tone?: "light" | "dark";
   className?: string;
 }) {
-  const stroke =
-    tone === "dark" ? "rgba(220,230,255,0.55)" : "rgba(16,36,72,0.38)";
+  const stroke = tone === "dark" ? "var(--site-on-dark)" : "var(--site-ink)";
   const positions = [
     { cls: "top-2.5 left-2.5", rotate: 0 },
     { cls: "top-2.5 right-2.5", rotate: 90 },
@@ -663,10 +637,10 @@ export function PanelCornerMarksSvg({
           fill="none"
         >
           <path
-            d="M 2 9 V 4.5 C 2 3.12 3.12 2 4.5 2 H 9"
+            d="M 2 9 V 2 H 9"
             stroke={stroke}
+            strokeOpacity={tone === "dark" ? 0.55 : 0.38}
             strokeWidth="1.8"
-            strokeLinecap="round"
           />
         </svg>
       ))}
@@ -686,12 +660,10 @@ export function ScreenLiveDotSvg({
 }) {
   const color =
     tone === "open"
-      ? "#4ADE80"
+      ? "var(--site-success-on-dark)"
       : tone === "closed"
-        ? "#93C5FD"
-        : tone === "draft"
-          ? "#FBBF24"
-          : "#DCE6FF";
+        ? "var(--site-on-dark)"
+        : "var(--site-rose)";
   return (
     <svg
       viewBox="0 0 20 20"
@@ -728,7 +700,7 @@ export function ScreenSpinnerSvg({ className }: { className?: string }) {
         cx="28"
         cy="28"
         r="22"
-        stroke="#FFFFFF"
+        stroke="var(--site-brand)"
         strokeOpacity="0.14"
         strokeWidth="4"
       />
@@ -738,7 +710,7 @@ export function ScreenSpinnerSvg({ className }: { className?: string }) {
       >
         <path
           d="M 28 6 A 22 22 0 0 1 50 28"
-          stroke="#93C5FD"
+          stroke="var(--site-primary)"
           strokeWidth="4"
           strokeLinecap="round"
         />
@@ -765,7 +737,7 @@ export function ResultBarSvg({
       fill="none"
       aria-hidden="true"
     >
-      <rect x="0" y="0" width="100%" height="10" rx="5" fill="#DCE6FF" />
+      <rect x="0" y="0" width="100%" height="10" fill="var(--site-rose)" />
       <rect
         data-result-bar=""
         data-fill-percent={clamped.toFixed(2)}
@@ -773,8 +745,7 @@ export function ResultBarSvg({
         y="0"
         width={widthText}
         height="10"
-        rx="5"
-        fill="#3152F4"
+        fill="var(--site-brand)"
       />
     </svg>
   );
@@ -869,7 +840,7 @@ export function SidebarBlueprintPatternSvg({
           height="24"
           patternUnits="userSpaceOnUse"
         >
-          <circle cx="2" cy="2" r="1.1" fill="rgba(16, 36, 72, 0.08)" />
+          <circle cx="2" cy="2" r="1.1" fill="color-mix(in srgb, var(--site-ink) 8%, transparent)" />
         </pattern>
       </defs>
       <rect width="264" height="720" fill="url(#sujing-sidebar-dots)" />
@@ -877,7 +848,7 @@ export function SidebarBlueprintPatternSvg({
         cx="248"
         cy="42"
         r="92"
-        stroke="rgba(49, 82, 244, 0.1)"
+        stroke="color-mix(in srgb, var(--site-brand) 10%, transparent)"
         strokeWidth="1.4"
         strokeDasharray="6 7"
       />
@@ -885,12 +856,12 @@ export function SidebarBlueprintPatternSvg({
         cx="248"
         cy="42"
         r="58"
-        stroke="rgba(49, 82, 244, 0.08)"
+        stroke="color-mix(in srgb, var(--site-brand) 8%, transparent)"
         strokeWidth="1"
       />
       <path
         d="M 18 676 H 42 M 30 664 V 688"
-        stroke="rgba(16, 36, 72, 0.09)"
+        stroke="color-mix(in srgb, var(--site-ink) 9%, transparent)"
         strokeWidth="1.4"
         strokeLinecap="round"
       />
@@ -907,19 +878,19 @@ export function RoundStatusDialSvg({
 }) {
   const orbitStroke =
     status === "open"
-      ? "rgba(22, 163, 74, 0.55)"
+      ? "color-mix(in srgb, var(--site-success) 55%, transparent)"
       : status === "closed"
-        ? "rgba(16, 36, 72, 0.3)"
-        : "rgba(49, 82, 244, 0.45)";
+        ? "color-mix(in srgb, var(--site-ink) 30%, transparent)"
+        : "color-mix(in srgb, var(--site-brand) 45%, transparent)";
 
   const innerFill =
     status === "open"
-      ? "#DCFCE7"
+      ? "var(--site-success-soft)"
       : status === "closed"
-        ? "#DCE6FF"
-        : "#E9F0FF";
+        ? "var(--site-rose)"
+        : "var(--site-rose-soft)";
 
-  const innerStroke = status === "open" ? "#15803D" : "#102448";
+  const innerStroke = status === "open" ? "var(--site-success)" : "var(--site-ink)";
 
   return (
     <svg
@@ -944,8 +915,8 @@ export function RoundStatusDialSvg({
         />
         {status === "open" ? (
           <>
-            <circle cx="22" cy="3" r="2.1" fill="#16A34A" />
-            <circle cx="22" cy="41" r="2.1" fill="#16A34A" />
+            <circle cx="22" cy="3" r="2.1" fill="var(--site-success)" />
+            <circle cx="22" cy="41" r="2.1" fill="var(--site-success)" />
           </>
         ) : null}
       </g>
@@ -962,7 +933,7 @@ export function RoundStatusDialSvg({
       {status === "draft" ? (
         <path
           d="M 16.5 19 H 27.5 M 16.5 25 H 24.5"
-          stroke="#3152F4"
+          stroke="var(--site-brand)"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -972,16 +943,16 @@ export function RoundStatusDialSvg({
             cx="22"
             cy="22"
             r="7.2"
-            stroke="#16A34A"
+            stroke="var(--site-success)"
             strokeOpacity="0.4"
             strokeWidth="1.4"
           />
-          <circle cx="22" cy="22" r="3.6" fill="#16A34A" />
+          <circle cx="22" cy="22" r="3.6" fill="var(--site-success)" />
         </>
       ) : (
         <path
           d="M 17 22.3 L 20.4 25.7 L 27.2 18.8"
-          stroke="#102448"
+          stroke="var(--site-ink)"
           strokeWidth="2.1"
           strokeLinecap="round"
           strokeLinejoin="round"

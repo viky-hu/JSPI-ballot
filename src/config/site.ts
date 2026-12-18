@@ -1,4 +1,4 @@
-export type NavItemTint = "ice" | "sky" | "paper" | "blue";
+export type NavItemTint = "rose" | "rose-soft" | "paper" | "brand";
 
 export interface NavItemConfig {
   id: string;
@@ -8,23 +8,43 @@ export interface NavItemConfig {
 }
 
 export const PALETTE = {
-  navy: "#102448",
-  navyDeep: "#0B1933",
-  surface: "#F5F7FB",
+  ink: "#2C2928",
+  muted: "#625C58",
+  surface: "#F8F7F5",
   paper: "#FFFFFF",
-  csyBlue: "#3152F4",
-  cobalt: "#2764B5",
-  iceBlue: "#DCE6FF",
-  skyTint: "#E9F0FF",
-  muted: "#526380",
+  brand: "#B83C31",
+  primary: "#9D1D23",
+  "primary-button": "#A6262B",
+  "primary-hover": "#760E17",
+  "primary-shadow": "#4C1117",
+  "vermillion-soft": "#F8E5DF",
+  rose: "#F4E1DE",
+  "rose-soft": "#FAEEEB",
+  "on-dark": "#F1CFCA",
+  "screen-base": "#2C2221",
+  "screen-raised": "#3D2B28",
+  "ceremony-gold": "#F7EAC0",
+  success: "#236849",
+  "success-soft": "#E7F4EC",
+  "success-on-dark": "#91D5AB",
+  danger: "#A12632",
+  "danger-soft": "#FCEDEF",
+  "danger-strong": "#F5DFE2",
+  "danger-deep": "#741922",
+  "warning-border": "#D9A43C",
+  "warning-on-dark": "#FDE68A",
 } as const;
+
+export const SITE_THEME = Object.fromEntries(
+  Object.entries(PALETTE).map(([name, color]) => [`--site-${name}`, color]),
+);
 
 export const BRAND_NAME = "苏警众选";
 export const SCHOOL_NAME = "江苏警官学院";
 export const EYEBROW_TEXT = "你好，苏警众选 · 江苏警官学院";
 
 export const HERO_HEADLINE_LINES = [
-  "苏警优选，",
+  `${BRAND_NAME}，`,
   "让每一次校园投票",
   "掷地有声。",
 ] as const;
@@ -32,13 +52,13 @@ export const HERO_HEADLINE_LINES = [
 export const HERO_SUBCOPY = "实名核验，匿名计票；全程公开，实时可查。";
 
 export const NAV_LEFT_ITEMS: readonly NavItemConfig[] = [
-  { id: "vote", label: "进入投票", tint: "ice", href: "/vote" },
-  { id: "guide", label: "投票说明", tint: "sky" },
+  { id: "vote", label: "进入投票", tint: "rose", href: "/vote" },
+  { id: "guide", label: "投票说明", tint: "rose-soft" },
 ];
 
 export const NAV_RIGHT_ITEMS: readonly NavItemConfig[] = [
   { id: "screen", label: "会场大屏", tint: "paper", href: "/screen" },
-  { id: "admin", label: "管理后台", tint: "blue", href: "/admin" },
+  { id: "admin", label: "管理后台", tint: "brand", href: "/admin" },
 ];
 
 export const HERO_CTAS = {

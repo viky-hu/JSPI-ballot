@@ -185,7 +185,6 @@ export function VoterExperience() {
         const slip = select<SVGGElement>("[data-ballot-slip]")[0];
         const seal = select<HTMLElement>("[data-success-seal]")[0];
         const sparks = select<SVGPathElement>("[data-spark]");
-        const sealRing = select<SVGGElement>("[data-seal-ring]")[0];
 
         const tl = gsap.timeline();
         if (slip) {
@@ -211,20 +210,12 @@ export function VoterExperience() {
             {
               scale: 1,
               autoAlpha: 1,
-              rotation: -6,
+              rotation: 0,
               duration: 0.48,
               ease: MOTION_EASES.stamp,
             },
             0.32,
           );
-        }
-        if (sealRing) {
-          gsap.to(sealRing, {
-            rotation: 360,
-            duration: 28,
-            repeat: -1,
-            ease: "none",
-          });
         }
       }
     },
@@ -316,27 +307,27 @@ export function VoterExperience() {
   return (
     <div
       ref={rootRef}
-      className="relative flex min-h-[100dvh] flex-col bg-[#F5F7FB] text-[#102448]"
+      className="relative flex min-h-[100dvh] flex-col bg-surface text-ink"
     >
       <BlueprintOrbitBgSvg theme="light" />
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 border-b border-[rgba(16,36,72,0.14)] bg-[#F5F7FB]/92 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-ink/14 bg-surface/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
-              className="pill-tactile flex h-11 shrink-0 items-center gap-2 bg-[#FFFFFF] px-3 text-[#102448] no-underline"
+              className="button-raised flex h-11 shrink-0 items-center gap-2 bg-paper px-3 text-ink no-underline"
               aria-label="返回苏警众选首页"
             >
               <MascotBadgeSvg className="h-6 w-5 shrink-0" />
               <span className="text-[14px]">苏警众选</span>
             </Link>
             <div className="min-w-0">
-              <p className="m-0 truncate text-[15px] text-[#102448] sm:text-[16px]">
+              <p className="m-0 truncate text-[15px] text-ink sm:text-[16px]">
                 {headerTitle}
               </p>
-              <span className="block truncate text-[12px] text-[#526380]">
+              <span className="block truncate text-[12px] text-muted">
                 {headerSubtitle}
               </span>
             </div>
@@ -351,7 +342,7 @@ export function VoterExperience() {
           ) : null}
         </div>
         {activeStepIndex >= 0 ? (
-          <div className="border-t border-[rgba(16,36,72,0.08)] px-4 py-2 md:hidden">
+          <div className="border-t border-ink/8 px-4 py-2 md:hidden">
             <AnimatedStepRailSvg
               currentIndex={activeStepIndex}
               labels={STEP_ORDER.map((item) => item.label)}
@@ -369,8 +360,8 @@ export function VoterExperience() {
               aria-live="polite"
               className="card-tactile mx-auto flex max-w-[440px] flex-col items-center gap-4 p-8 text-center"
             >
-              <div className="h-11 w-11 animate-spin rounded-full border-[3px] border-[#DCE6FF] border-t-[#3152F4]" />
-              <p className="m-0 text-[16px] text-[#526380]">
+              <div className="h-11 w-11 animate-spin rounded-full border-[3px] border-rose border-t-brand" />
+              <p className="m-0 text-[16px] text-muted">
                 正在连接投票服务…
               </p>
             </section>
@@ -378,27 +369,27 @@ export function VoterExperience() {
 
           {step === "closed" ? (
             <section className="card-tactile mx-auto max-w-[460px] p-7 text-center sm:p-9">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#102448] bg-[#DCE6FF] text-[#102448]">
-                <ShieldCheckIcon className="h-7 w-7 text-[#3152F4]" />
+              <div className="mx-auto flex h-14 w-14 items-center justify-center border border-ink bg-rose text-ink">
+                <ShieldCheckIcon className="h-7 w-7 text-brand" />
               </div>
-              <h1 className="mt-4 mb-0 text-[24px] font-normal text-[#102448]">
+              <h1 className="mt-4 mb-0 text-[24px] font-normal text-ink">
                 {closedInfo.title}
               </h1>
-              <p className="mt-2 mb-0 text-[15px] leading-relaxed text-[#526380]">
+              <p className="mt-2 mb-0 text-[15px] leading-relaxed text-muted">
                 {closedInfo.message}
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => void loadPublicState()}
-                  className="pill-tactile--blue-shadow flex min-h-11 cursor-pointer items-center gap-2 bg-[#102448] px-5 py-2.5 text-[15px] text-[#FFFFFF]"
+                  className="button-raised--primary flex min-h-11 cursor-pointer items-center gap-2 px-5 py-2.5 text-[15px]"
                 >
                   <RefreshIcon className="h-4 w-4" />
                   <span>刷新状态</span>
                 </button>
                 <Link
                   href="/"
-                  className="pill-tactile flex min-h-11 items-center bg-[#FFFFFF] px-5 py-2.5 text-[15px] text-[#102448] no-underline"
+                  className="button-raised flex min-h-11 items-center bg-paper px-5 py-2.5 text-[15px] text-ink no-underline"
                 >
                   返回首页
                 </Link>
@@ -454,19 +445,19 @@ export function VoterExperience() {
                   className="h-24 w-24 shrink-0"
                 />
               </div>
-              <h1 className="mt-3 mb-0 text-[27px] font-normal text-[#102448]">
+              <h1 className="mt-3 mb-0 text-[27px] font-normal text-ink">
                 投票已完成
               </h1>
-              <p className="mt-2 mb-0 text-[16px] text-[#526380]">
+              <p className="mt-2 mb-0 text-[16px] text-muted">
                 您的两张选票已匿名投入票箱，一次性投票码已自动失效。
               </p>
-              <p className="mt-2 mb-0 text-[14px] text-[#526380]">
+              <p className="mt-2 mb-0 text-[14px] text-muted">
                 您可以关闭当前页面，或返回平台首页。
               </p>
               <div className="mt-6 flex justify-center">
                 <Link
                   href="/"
-                  className="pill-tactile flex min-h-11 items-center bg-[#FFFFFF] px-6 py-2.5 text-[15px] text-[#102448] no-underline"
+                  className="button-raised flex min-h-11 items-center bg-paper px-6 py-2.5 text-[15px] text-ink no-underline"
                 >
                   返回苏警众选首页
                 </Link>
@@ -477,7 +468,7 @@ export function VoterExperience() {
       </main>
 
       {step !== "ballot" ? (
-        <footer className="relative z-10 border-t border-[rgba(16,36,72,0.1)] px-4 py-4 text-center text-[13px] text-[#526380]">
+        <footer className="relative z-10 border-t border-ink/10 px-4 py-4 text-center text-[13px] text-muted">
           无记名投票 · 匿名计票
         </footer>
       ) : null}
@@ -499,7 +490,7 @@ export function VoterExperience() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[max(84px,calc(76px+env(safe-area-inset-bottom)))] left-1/2 z-50 w-[min(92vw,420px)] -translate-x-1/2 rounded-2xl border-[1.5px] border-[#102448] bg-[#102448] px-4 py-3 text-center text-[14px] text-[#FFFFFF] shadow-[-4px_4px_0_#3152F4]"
+          className="fixed bottom-[max(84px,calc(76px+env(safe-area-inset-bottom)))] left-1/2 z-50 w-[min(92vw,420px)] -translate-x-1/2 border-[1.5px] border-ink bg-ink px-4 py-3 text-center text-[14px] text-paper shadow-[-4px_4px_0_var(--site-brand)]"
         >
           {toastMessage}
         </div>

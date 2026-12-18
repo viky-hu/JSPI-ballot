@@ -7,7 +7,6 @@ import {
   BRAND_NAME,
   NAV_LEFT_ITEMS,
   NAV_RIGHT_ITEMS,
-  PALETTE,
   type NavItemConfig,
   type NavItemTint,
 } from "@/config/site";
@@ -23,36 +22,25 @@ interface HeaderNavProps {
   introActive: boolean;
 }
 
-function getPillStyle(tint: NavItemTint): {
-  backgroundColor: string;
-  color: string;
-} {
-  switch (tint) {
-    case "ice":
-      return { backgroundColor: PALETTE.iceBlue, color: PALETTE.navy };
-    case "sky":
-      return { backgroundColor: PALETTE.skyTint, color: PALETTE.navy };
-    case "paper":
-      return { backgroundColor: PALETTE.paper, color: PALETTE.navy };
-    case "blue":
-      return { backgroundColor: PALETTE.csyBlue, color: PALETTE.paper };
-  }
-}
+const NAV_TINT_CLASSES: Record<NavItemTint, string> = {
+  rose: "bg-rose text-ink",
+  "rose-soft": "bg-rose-soft text-ink",
+  paper: "bg-paper text-ink",
+  brand: "bg-brand text-paper",
+};
 
-function NavPillButton({
+function NavButton({
   item,
   onSelect,
 }: {
   item: NavItemConfig;
   onSelect: (id: string) => void;
 }) {
-  const style = getPillStyle(item.tint);
   return (
     <button
       type="button"
       onClick={() => onSelect(item.id)}
-      style={style}
-      className="pill-tactile cursor-pointer px-5 py-2 text-[15px] leading-none tracking-[0.02em] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3152F4]"
+      className={`button-raised min-h-11 cursor-pointer px-5 py-2 text-[15px] leading-none tracking-[0.02em] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${NAV_TINT_CLASSES[item.tint]}`}
     >
       {item.label}
     </button>
@@ -110,7 +98,7 @@ export function HeaderNav({
   return (
     <header
       data-header-reveal=""
-      className="relative z-30 w-full shrink-0 border-b border-[rgba(16,36,72,0.14)] bg-[#F5F7FB]/92 backdrop-blur-md"
+      className="relative z-30 w-full shrink-0 border-b border-ink/14 bg-surface/92 backdrop-blur-md"
     >
       {/* Desktop Header */}
       <div className="mx-auto hidden h-20 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-6 md:grid lg:px-10">
@@ -119,7 +107,7 @@ export function HeaderNav({
           className="flex items-center justify-start gap-3"
         >
           {NAV_LEFT_ITEMS.map((item) => (
-            <NavPillButton
+            <NavButton
               key={item.id}
               item={item}
               onSelect={onSelectAction}
@@ -133,7 +121,7 @@ export function HeaderNav({
           disabled={introActive}
           title="点击重播入场动画"
           aria-label={`${BRAND_NAME}，点击重播入场动画`}
-          className="pill-tactile group relative flex h-12 min-w-12 cursor-pointer items-center justify-center gap-2 bg-[#FFFFFF] px-3.5 text-[#102448] disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3152F4]"
+          className="button-raised group relative flex h-12 min-w-12 cursor-pointer items-center justify-center gap-2 bg-paper px-3.5 text-ink disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <MascotBadgeSvg className="h-7 w-6 shrink-0" />
           <span className="text-[16px] leading-none tracking-[0.04em]">
@@ -146,7 +134,7 @@ export function HeaderNav({
           className="flex items-center justify-end gap-3"
         >
           {NAV_RIGHT_ITEMS.map((item) => (
-            <NavPillButton
+            <NavButton
               key={item.id}
               item={item}
               onSelect={onSelectAction}
@@ -165,7 +153,7 @@ export function HeaderNav({
           }}
           disabled={introActive}
           aria-label={`${BRAND_NAME}，点击重播入场动画`}
-          className="pill-tactile flex h-11 cursor-pointer items-center gap-2 bg-[#FFFFFF] px-3.5 text-[#102448] disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3152F4]"
+          className="button-raised flex h-11 cursor-pointer items-center gap-2 bg-paper px-3.5 text-ink disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <MascotBadgeSvg className="h-6 w-5 shrink-0" />
           <span className="text-[15px] leading-none tracking-[0.03em]">
@@ -179,7 +167,7 @@ export function HeaderNav({
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? "关闭导航菜单" : "打开导航菜单"}
-          className="pill-tactile flex h-11 w-11 cursor-pointer items-center justify-center bg-[#DCE6FF] text-[#102448] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3152F4]"
+          className="button-raised flex h-11 w-11 cursor-pointer items-center justify-center bg-rose text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <MenuToggleIcon open={menuOpen} className="h-5 w-5" />
         </button>
@@ -190,26 +178,22 @@ export function HeaderNav({
         id="mobile-nav-drawer"
         ref={drawerRef}
         style={{ display: "none" }}
-        className="absolute inset-x-0 top-full z-40 border-t border-[rgba(16,36,72,0.12)] bg-[#FFFFFF] px-4 py-4 shadow-[0_14px_32px_rgba(16,36,72,0.1)] md:hidden"
+        className="absolute inset-x-0 top-full z-40 border-t border-ink/12 bg-paper px-4 py-4 shadow-[0_14px_32px_color-mix(in_srgb,var(--site-ink)_10%,transparent)] md:hidden"
       >
         <div className="grid grid-cols-2 gap-3">
-          {allItems.map((item) => {
-            const style = getPillStyle(item.tint);
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  onCloseMenu();
-                  onSelectAction(item.id);
-                }}
-                style={style}
-                className="pill-tactile flex min-h-11 cursor-pointer items-center justify-center px-4 py-2.5 text-[15px] leading-none"
-              >
-                {item.label}
-              </button>
-            );
-          })}
+          {allItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                onCloseMenu();
+                onSelectAction(item.id);
+              }}
+              className={`button-raised flex min-h-11 cursor-pointer items-center justify-center px-4 py-2.5 text-[15px] leading-none ${NAV_TINT_CLASSES[item.tint]}`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
         <button
           type="button"
@@ -218,9 +202,9 @@ export function HeaderNav({
             onReplayIntro();
           }}
           disabled={introActive}
-          className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[rgba(16,36,72,0.18)] bg-[#F5F7FB] px-4 py-2 text-[14px] text-[#102448] transition-colors active:bg-[#DCE6FF]"
+          className="mt-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 border border-ink/18 bg-surface px-4 py-2 text-[14px] text-ink transition-colors active:bg-rose"
         >
-          <ReplayIcon className="h-4 w-4 text-[#3152F4]" />
+          <ReplayIcon className="h-4 w-4 text-brand" />
           <span>重播开场动画</span>
         </button>
       </div>

@@ -14,6 +14,7 @@ const openBrowser =
 
 const frontendPort = Number(process.env.PORT || 3000);
 const backendPort = Number(process.env.BACKEND_PORT || 3001);
+const frontendHost = process.env.FRONTEND_HOST || "0.0.0.0";
 const backendBaseUrl = `http://127.0.0.1:${backendPort}`;
 
 const VIRTUAL_IFACE_PATTERN =
@@ -132,7 +133,7 @@ async function main() {
     NEXT_CLI,
     isDev ? "dev" : "start",
     "-H",
-    "0.0.0.0",
+    frontendHost,
     "-p",
     String(frontendPort),
   ];
@@ -159,8 +160,11 @@ async function main() {
 
   await waitForHttp(`http://127.0.0.1:${frontendPort}/api/public`, 30_000);
 
-  const urls = getLanUrls(frontendPort);
-  const mainUrl = urls[0];
+  const configuredPublicUrl = String(process.env.PUBLIC_URL || "")
+    .trim()
+    .replace(/\/+$/, "");
+  const lanUrls = getLanUrls(frontendPort);
+  const mainUrl = configuredPublicUrl || lanUrls[0];
   const passwordFile = path.join(
     process.env.VOTE_DATA_DIR || path.join(BACKEND_DIR, "data"),
     "admin-password.txt",
@@ -175,10 +179,10 @@ async function main() {
   console.log(`  代表投票通道：          ${mainUrl}/vote`);
   console.log(`  会场大屏展示：          ${mainUrl}/screen`);
   console.log(`  选举管理后台：          ${mainUrl}/admin`);
-  if (urls.length > 1) {
+  if (!configuredPublicUrl && lanUrls.length > 1) {
     console.log("");
     console.log("  其他可用局域网地址：");
-    for (const extra of urls.slice(1)) console.log(`  - ${extra}/`);
+    for (const extra of lanUrls.slice(1)) console.log(`  - ${extra}/`);
   }
   console.log("");
   console.log(`  本机管理后台：http://localhost:${frontendPort}/admin`);

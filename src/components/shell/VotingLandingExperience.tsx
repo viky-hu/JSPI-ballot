@@ -576,7 +576,7 @@ export function VotingLandingExperience() {
     <div
       ref={rootRef}
       data-intro-phase="boot"
-      className="relative h-[100dvh] max-h-[100dvh] w-full overflow-hidden bg-[#F5F7FB] text-[#102448]"
+      className="relative h-[100dvh] max-h-[100dvh] w-full overflow-hidden bg-surface text-ink"
     >
       <BallotIntroOverlay />
 

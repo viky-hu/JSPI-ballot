@@ -310,10 +310,10 @@ export function OverlayScrollbar() {
       <div
         ref={trackRef}
         onPointerDown={handleTrackPointerDown}
-        className={`relative h-full w-1.5 rounded-full transition-[width,background-color] duration-150 md:group-hover:w-2.5 ${
+        className={`relative h-full w-1.5 transition-[width,background-color] duration-150 md:group-hover:w-2.5 ${
           isDarkSurface
             ? "bg-white/12 md:group-hover:bg-white/20"
-            : "bg-[#102448]/10 md:group-hover:bg-[#102448]/16"
+            : "bg-ink/10 md:group-hover:bg-ink/16"
         }`}
       >
         <div
@@ -322,10 +322,10 @@ export function OverlayScrollbar() {
           onPointerMove={handleThumbPointerMove}
           onPointerUp={handleThumbPointerUp}
           onPointerCancel={handleThumbPointerUp}
-          className={`absolute top-0 right-0 left-0 flex cursor-grab items-center justify-center rounded-full border transition-colors duration-150 active:cursor-grabbing ${
+          className={`absolute top-0 right-0 left-0 flex cursor-grab items-center justify-center border transition-colors duration-150 active:cursor-grabbing ${
             isDarkSurface
-              ? "border-[#102448]/50 bg-[#93C5FD]/85 shadow-[0_2px_10px_rgba(49,82,244,0.45)] md:hover:bg-[#3152F4]"
-              : "border-[#102448] bg-[#102448]/82 shadow-[-1.5px_1.5px_0_#3152F4] md:hover:bg-[#3152F4]"
+              ? "border-ink/50 bg-on-dark/85 shadow-[0_2px_10px_color-mix(in_srgb,var(--site-brand)_45%,transparent)] md:hover:bg-brand"
+              : "border-ink bg-ink/82 shadow-[-1.5px_1.5px_0_var(--site-brand)] md:hover:bg-brand"
           }`}
           style={{ height: `${MIN_THUMB_PX}px` }}
         >
@@ -336,7 +336,7 @@ export function OverlayScrollbar() {
           >
             <path
               d="M 2 4 H 6 M 2 8 H 6 M 2 12 H 6"
-              stroke={isDarkSurface ? "#102448" : "#FFFFFF"}
+              stroke={isDarkSurface ? "var(--site-ink)" : "var(--site-paper)"}
               strokeWidth="1.4"
               strokeLinecap="round"
             />
